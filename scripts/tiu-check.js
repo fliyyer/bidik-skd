@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { bank, topics } from "./tiu.js";
+import { bank, topics } from "../src/tiu.js";
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();

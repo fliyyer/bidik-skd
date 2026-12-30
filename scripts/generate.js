@@ -1,8 +1,8 @@
 import { chromium } from "playwright";
 import { readFileSync, mkdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { topics } from "./topics.js";
-import { Lesson, slugs } from "./lesson.jsx";
+import { topics } from "../src/topics.js";
+import { Lesson, slugs } from "../src/lesson.jsx";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { compile } from "@tailwindcss/node";
@@ -10,7 +10,7 @@ const font = readFileSync(
   "node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
 ).toString("base64");
 const compiler = await compile(
-  '@import "tailwindcss/theme.css"; @import "./sheet.css";',
+  '@import "tailwindcss/theme.css"; @import "./src/sheet.css";',
   { base: process.cwd(), onDependency() {} },
 );
 const css = compiler.build([]);

@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { examQuestions } from "./to1.js";
+import { examQuestions } from "../src/to1.js";
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();

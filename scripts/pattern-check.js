@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { patterns } from "./tryout.js";
+import { patterns } from "../src/tryout.js";
 const b = await chromium.launch();
 try {
   const p = await b.newPage();

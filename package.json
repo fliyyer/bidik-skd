@@ -5,8 +5,8 @@
     "test": "node --test",
     "dev": "vite",
     "build": "vite build",
-    "check": "node check.js && node academy-check.js && node inspect.js && node tiu-check.js && node pattern-check.js && node tkp-check.js",
-    "images": "tsx generate.js",
+    "check": "node scripts/check.js && node scripts/academy-check.js && node scripts/inspect.js && node scripts/tiu-check.js && node scripts/pattern-check.js && node scripts/tkp-check.js",
+    "images": "tsx --tsconfig tsconfig.json scripts/generate.js",
     "preview": "vite preview"
   },
   "keywords": [],

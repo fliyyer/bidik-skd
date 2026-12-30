@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { twk41 } from "./twk41.js";
-import { byId } from "./bank.js";
+import { twk41 } from "../src/twk41.js";
+import { byId } from "../src/bank.js";
 const b = await chromium.launch();
 try {
   const p = await b.newPage();

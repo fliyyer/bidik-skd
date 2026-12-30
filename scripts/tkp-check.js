@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { bank, topics } from "./tkp.js";
+import { bank, topics } from "../src/tkp.js";
 const browser = await chromium.launch();
 try {
   const p = await browser.newPage();
