@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { readPackageSession } from "./tryout-packages";
-import { archiveTryOut } from "./history";
+import { packageSessionKey, readPackageSession } from "./tryout-packages";
+import { archiveTryOut, withSyncTimeout } from "./history";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
 import { QuizLayout } from "./Quiz";
 import "./tryout-layout.css";
@@ -9,7 +9,7 @@ const card = "tryout-card";
 const primary = "tryout-button tryout-primary";
 const button = "tryout-button";
 
-export function TryOut({ pack, attempt }) {
+export function TryOut({ pack, attempt, uid }) {
   const list = useMemo(
     () =>
       pack.questions.map((question, index) => ({
@@ -22,12 +22,13 @@ export function TryOut({ pack, attempt }) {
   const [session, setSession] = useState(() =>
     attempt
       ? { completed: true, answers: attempt.answers, index: 0 }
-      : readPackageSession(pack),
+      : readPackageSession(pack, uid),
   );
   const [draft, setDraft] = useState(null);
   const [now, setNow] = useState(Date.now);
   const [review, setReview] = useState(!!attempt);
-  const [error, setError] = useState(false);
+  const [error, setError] = useState("");
+  const [starting, setStarting] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const index = session?.index ?? 0;
   const remaining = Math.max(
@@ -40,13 +41,14 @@ export function TryOut({ pack, attempt }) {
 
   function persist(next) {
     try {
-      if (next.completed) archiveTryOut(pack, next);
-      localStorage.setItem(pack.sessionKey, JSON.stringify(next));
+      localStorage.setItem(packageSessionKey(pack, uid), JSON.stringify(next));
       setSession(next);
       setDraft(null);
-      setError(false);
+      setError("");
     } catch {
-      setError(true);
+      setError(
+        "Penyimpanan sesi gagal. Periksa izin penyimpanan browser dan coba lagi.",
+      );
     }
   }
 
@@ -64,14 +66,19 @@ export function TryOut({ pack, attempt }) {
     return () => clearInterval(timer);
   }, [session, remaining === 0]);
 
-  function start() {
-    const start = Date.now();
+  async function start() {
+    setStarting(true);
     try {
-      archiveTryOut(pack, session, start);
+      await withSyncTimeout(archiveTryOut(uid, pack, session));
     } catch {
-      setError(true);
+      setError(
+        "Hasil sebelumnya belum tersinkron ke Firebase. Periksa koneksi lalu coba lagi.",
+      );
       return;
+    } finally {
+      setStarting(false);
     }
+    const start = Date.now();
     setNow(start);
     setReview(false);
     setConfirm(false);
@@ -82,6 +89,15 @@ export function TryOut({ pack, attempt }) {
       completed: false,
     });
   }
+
+  useEffect(() => {
+    if (attempt || !session?.completed) return;
+    withSyncTimeout(archiveTryOut(uid, pack, session)).catch(() => {
+      setError(
+        "Hasil tersimpan di browser. Buka Riwayat untuk mencoba sinkronisasi lagi.",
+      );
+    });
+  }, [attempt, pack, session?.completed, session?.end, uid]);
 
   function go(target, save = false) {
     if (attempt) {
@@ -115,7 +131,7 @@ export function TryOut({ pack, attempt }) {
           <p className="tryout-meta">30 TWK · 35 TIU · 45 TKP · 100 menit</p>
         </div>
         {!session && (
-          <button className={primary} onClick={start}>
+          <button className={primary} onClick={start} disabled={starting}>
             Mulai tryout <ArrowRight />
           </button>
         )}
@@ -133,7 +149,7 @@ export function TryOut({ pack, attempt }) {
                 {review ? "Tutup pembahasan" : "Tinjau jawaban"}
               </button>
               {!attempt && (
-                <button className={button} onClick={start}>
+                <button className={button} onClick={start} disabled={starting}>
                   Ulangi paket
                 </button>
               )}
@@ -141,12 +157,7 @@ export function TryOut({ pack, attempt }) {
           </div>
         )}
       </div>
-      {error && (
-        <p role="alert">
-          Penyimpanan sesi gagal. Periksa izin penyimpanan browser dan coba
-          lagi.
-        </p>
-      )}
+      {error && <p role="alert">{error}</p>}
       {session && (!finished || review) && (
         <div className="examLayout session tryout-session">
           <QuizLayout

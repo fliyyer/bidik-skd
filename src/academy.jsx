@@ -37,7 +37,7 @@ const menu = [
   ["koleksi", Bookmark, "Koleksi"],
   ["progres", ChartNoAxesCombined, "Progres"],
 ];
-function Page({ id, stage, index, focus, setFocus }) {
+function Page({ id, stage, index, focus, setFocus, entries }) {
   if (course.code === "tkp") {
     if (id === "materi" || index >= 0)
       return <TkpGuide stage={index >= 0 ? id : stage} />;
@@ -63,7 +63,7 @@ function Page({ id, stage, index, focus, setFocus }) {
     case "kartu":
       return <Flashcards />;
     case "progres":
-      return <Progress />;
+      return <Progress entries={entries} />;
     case "koleksi":
       return <Collection />;
     case "latihan": {
@@ -99,7 +99,7 @@ function Page({ id, stage, index, focus, setFocus }) {
   }
   return <Home />;
 }
-export function Academy({ path: [id = "", stage] }) {
+export function Academy({ path: [id = "", stage], entries }) {
   const [dark, setDark] = useState(db.dark),
     [focus, setFocus] = useState(false);
   const active = useRef(null);
@@ -171,7 +171,7 @@ export function Academy({ path: [id = "", stage] }) {
       <div id="canvas">
         <Page
           key={JSON.stringify([id, stage])}
-          {...{ id, stage, index, focus, setFocus }}
+          {...{ id, stage, index, focus, setFocus, entries }}
         />
       </div>
     </>

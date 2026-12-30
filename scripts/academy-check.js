@@ -120,8 +120,7 @@ try {
   );
   await p.reload();
   await goto("/progres");
-  await click(".plot button:first-child");
-  assert.match(await txt("#detail"), /Alfaiz 1/);
+  assert.equal(await p.locator(".plot button").count(), 1);
   await click(".plot button:last-child");
   assert.match(await txt("#detail"), /5\/150/);
   await click("#calendar .played");

@@ -1,6 +1,5 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-import { examQuestions } from "../src/to1.js";
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage();
@@ -17,17 +16,17 @@ try {
     );
   }
   await page.getByRole("link", { name: "Buka Paket TryOut 1" }).click();
-  await page.getByRole("button", { name: "Mulai tryout" }).click();
-  await page.locator(`[data-answer="${examQuestions[0].key}"]`).click();
-  await page.getByRole("button", { name: "Simpan dan lanjutkan" }).click();
-  await page.getByRole("button", { name: "Akhiri simulasi" }).click();
-  await page.getByRole("button", { name: "Akhiri dan lihat hasil" }).click();
-  await page.getByRole("link", { name: "Lihat riwayat" }).click();
-  await page.waitForSelector(".history-attempt");
-  assert.match(await page.innerText(".meter.t0"), /5 \/ 150/);
-  await page.reload();
-  assert.equal(await page.locator(".history-attempt").count(), 1);
-  assert.equal(await page.innerText(".status"), "Belum memenuhi");
+  await page.getByRole("heading", { name: "Masuk ke BidikSKD" }).waitFor();
+  assert.equal(
+    await page.getByRole("button", { name: "Mulai tryout" }).count(),
+    0,
+  );
+  await page
+    .getByRole("navigation")
+    .getByRole("link", { name: "Riwayat" })
+    .click();
+  await page.getByRole("heading", { name: "Masuk ke BidikSKD" }).waitFor();
+  assert.equal(await page.locator(".history-attempt").count(), 0);
   await page.click('nav a[href="#twk"]');
   await page.click(".welcome .primary");
   page.setDefaultTimeout(4000);

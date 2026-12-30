@@ -32,6 +32,20 @@ npm run dev
 
 ## Deploy statis
 
+### Cloudflare Pages
+
+Hubungkan repositori GitHub ke Pages dan pilih branch produksi `main`.
+Pilih preset **React (Vite)**, biarkan direktori proyek di akar repo, gunakan
+`npm run build` sebagai perintah build dan `dist` sebagai direktori output.
+
+Di **Settings → Variables and Secrets**, isi keempat variabel `VITE_FIREBASE_*`
+yang tertera di `.env.example` dengan konfigurasi Web Firebase. Tambahkan juga
+variabel pada lingkungan Preview jika login perlu diuji di preview. Jika versi
+Node perlu ditentukan, gunakan `NODE_VERSION=22`. Jalankan deployment baru
+setelah mengubah variabel karena Vite membacanya saat build.
+
+### Hosting lain
+
 Di Vercel atau Netlify, pilih direktori proyek BidikSKD dan preset Vite. Pilih Node.js 22, gunakan `npm ci` saat instalasi, `npm run build` untuk build, dan `dist` untuk direktori publik. Gunakan domain utama atau subdomain karena aset memakai jalur dari akar situs. Navigasi menggunakan hash sehingga halaman materi dapat dimuat ulang tanpa konfigurasi rewrite.
 
 Untuk hosting manual, jalankan perintah berikut dan unggah isi direktori dist ke akar situs setelah memeriksa hasilnya.
@@ -41,7 +55,13 @@ npm run build
 npm run preview
 ```
 
-Riwayat dan progres belajar tersimpan di localStorage per browser dan origin. Data lokal tidak otomatis ikut pindah ke domain baru. Firebase belum diperlukan.
+## Firebase
+
+Daftarkan aplikasi Web di Firebase, aktifkan Authentication Email/Password, dan siapkan Cloud Firestore. Salin `.env.example` ke `.env.local` lalu isi konfigurasi Web dari Project Settings. Masukkan variabel `VITE_FIREBASE_*` yang sama pada pengaturan environment hosting sebelum build.
+
+`firestore.rules` berisi aturan untuk `bidikskdUsers/{uid}/attempts/{attemptId}`. Terapkan aturan ini ke database yang digunakan BidikSKD. Jika database juga dipakai aplikasi lain, gabungkan aturan koleksi BidikSKD dengan aturan lama.
+
+TO dan riwayat memerlukan akun. Hasil selesai disimpan di Firestore, sedangkan jawaban selama sesi aktif tetap di browser dan dipisahkan berdasarkan akun. Riwayat lokal sebelum login tidak diunggah otomatis. Progres belajar TWK, TIU, dan TKP tetap disimpan di browser.
 
 ## Pengujian
 

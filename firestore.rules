@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bidikskdUsers/{uid}/attempts/{attemptId} {
+      function owner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validAttempt() {
+        let data = request.resource.data;
+        return attemptId.matches('to[12]-[0-9]+')
+          && data.keys().hasAll(['name', 'packageNumber', 'completedAt', 'startedAt', 'answers', 'scores', 'type'])
+          && data.keys().hasOnly(['name', 'packageNumber', 'completedAt', 'startedAt', 'answers', 'scores', 'type'])
+          && data.packageNumber in [1, 2]
+          && data.name in ['Paket TryOut 1', 'Paket TryOut 2']
+          && data.startedAt is int && data.completedAt is int
+          && data.completedAt >= data.startedAt
+          && data.answers is map && data.answers.size() <= 110
+          && data.scores is list && data.scores.size() == 3
+          && data.scores[0] is int && data.scores[0] >= 0 && data.scores[0] <= 150
+          && data.scores[1] is int && data.scores[1] >= 0 && data.scores[1] <= 175
+          && data.scores[2] is int && data.scores[2] >= 0 && data.scores[2] <= 225
+          && data.type == '0';
+      }
+      allow read: if owner();
+      allow create: if owner() && validAttempt();
+      allow update: if owner() && request.resource.data == resource.data;
+    }
+  }
+}

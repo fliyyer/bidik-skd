@@ -178,8 +178,8 @@ try {
     ),
   );
   await open("/progres");
-  await click(".plot button:first-child");
-  assert.match(await page.innerText("#detail"), /105\/175/);
+  assert.equal(await page.locator(".plot button").count(), 1);
+  assert.match(await page.innerText("#detail"), /175\/175/);
   await click('nav [href="#twk"]');
   await page.waitForSelector(".welcome");
   assert.equal(

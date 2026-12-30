@@ -24,9 +24,16 @@ export function getPackage(number) {
   );
 }
 
-export function readPackageSession(pack) {
+export function packageSessionKey(pack, uid) {
+  return pack.sessionKey + ":" + uid;
+}
+
+export function readPackageSession(pack, uid) {
+  if (!uid) return null;
   try {
-    return JSON.parse(localStorage.getItem(pack.sessionKey) || "null");
+    return JSON.parse(
+      localStorage.getItem(packageSessionKey(pack, uid)) || "null",
+    );
   } catch {
     return null;
   }

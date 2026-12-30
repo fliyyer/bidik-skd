@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import {
@@ -24,7 +24,10 @@ import { patterns } from "./tryout";
 import { topics } from "./course";
 import { Academy } from "./academy";
 import { tests, groups, evaluate } from "./score";
-import { archiveTryOut, read } from "./history";
+import { archiveTryOut, readHistory, withSyncTimeout } from "./history";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "./firebase";
+import { SignIn } from "./SignIn";
 import { TryOut } from "./TryOut";
 import { getPackage, packages, readPackageSession } from "./tryout-packages";
 import "./home.css";
@@ -141,7 +144,7 @@ const materials = [
   ],
 ];
 
-function Home() {
+function Home({ uid }) {
   return (
     <div className="home-page">
       <section className="home-hero">
@@ -164,7 +167,7 @@ function Home() {
           {packages.map((pack) => {
             const { number, questions, duration } = pack;
             const href = questions ? "#tryout/" + number : null;
-            const session = questions ? readPackageSession(pack) : null;
+            const session = questions ? readPackageSession(pack, uid) : null;
             const ongoing =
               session && !session.completed && session.end > Date.now();
             const answered = ongoing ? Object.keys(session.answers).length : 0;
@@ -265,7 +268,7 @@ function Home() {
   );
 }
 
-function Records({ guide, selectedId, entries, unavailable }) {
+function Records({ guide, selectedId, entries, unavailable, retry }) {
   const selected =
     entries.find((entry) => String(entry.id) === selectedId) ?? entries[0];
   const [type, setType] = useState(selected?.type ?? "0");
@@ -276,7 +279,10 @@ function Records({ guide, selectedId, entries, unavailable }) {
         <p>Bandingkan hasil pengerjaan dan lihat ambang batas tiap tes.</p>
       </section>
       {unavailable && (
-        <p role="alert">Riwayat tidak dapat dibaca dari penyimpanan browser.</p>
+        <div role="alert">
+          <p>Riwayat belum bisa disinkronkan. Periksa koneksi dan coba lagi.</p>
+          <button onClick={retry}>Coba lagi</button>
+        </div>
       )}
       {!selected && !unavailable && (
         <section className="history-empty">
@@ -359,15 +365,83 @@ function Records({ guide, selectedId, entries, unavailable }) {
   );
 }
 
-function App({ code, study, path, entries, unavailable, pack }) {
+function App({ code, study, path, pack }) {
   const dialog = useRef(null);
+  const [user, setUser] = useState(auth ? undefined : null);
+  const [historyState, setHistoryState] = useState(null);
+  const [refreshCount, retryHistory] = useState(0);
+  const [accountError, setAccountError] = useState("");
+  const uid = user?.uid;
   const guide = () => dialog.current.showModal();
   const history = code === "riwayat";
   const tryout = code === "tryout";
-  const attempt =
-    tryout && path[1]
-      ? entries.find((entry) => entry.id === path[1] && entry.answers)
-      : null;
+  const progress = study && path[0] === "progres";
+  const reviewId = tryout ? path[1] : null;
+  const needsHistory = history || !!reviewId || progress;
+  const protectedPage = history || tryout;
+  const currentHistory = historyState?.uid === uid ? historyState : null;
+  const entries = currentHistory?.entries ?? [];
+  const attempt = reviewId
+    ? entries.find(
+        (entry) =>
+          entry.id === reviewId &&
+          entry.answers &&
+          entry.packageNumber === pack.number,
+      )
+    : null;
+
+  useEffect(() => {
+    if (auth) return onAuthStateChanged(auth, setUser, () => setUser(null));
+  }, []);
+
+  useEffect(() => {
+    if (code === "masuk" && uid) location.hash = "beranda";
+  }, [code, uid]);
+
+  useEffect(() => {
+    if (!uid || !needsHistory) return;
+    let active = true;
+    setHistoryState(null);
+    async function load() {
+      let syncError = false;
+      try {
+        await withSyncTimeout(
+          Promise.all(
+            packages
+              .filter((item) => item.questions)
+              .map((item) =>
+                archiveTryOut(uid, item, readPackageSession(item, uid)),
+              ),
+          ),
+        );
+      } catch {
+        syncError = true;
+      }
+      try {
+        const saved = await withSyncTimeout(readHistory(uid));
+        if (active)
+          setHistoryState({ uid, entries: saved, unavailable: syncError });
+      } catch {
+        if (active) setHistoryState({ uid, entries: [], unavailable: true });
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+    };
+  }, [uid, code, needsHistory, refreshCount]);
+
+  async function logout() {
+    setAccountError("");
+    try {
+      await signOut(auth);
+      setHistoryState(null);
+      location.hash = "beranda";
+    } catch {
+      setAccountError("Tidak bisa keluar. Coba lagi.");
+    }
+  }
+
   return (
     <>
       <header>
@@ -390,29 +464,55 @@ function App({ code, study, path, entries, unavailable, pack }) {
               </a>
             ))}
           </nav>
-          <button id="guide" onClick={guide}>
-            <BookOpen />
-            Panduan SKD
-          </button>
+          <div className="account-actions">
+            <button id="guide" onClick={guide}>
+              <BookOpen /> Panduan SKD
+            </button>
+            {user && <button onClick={logout}>Keluar</button>}
+            {user === null && <a href="#masuk">Masuk</a>}
+          </div>
         </div>
       </header>
       <main className="wrap">
-        {code === "beranda" && <Home />}
-        <section hidden={!study && !tryout} id="study">
-          {study && <Academy key={code} path={path} />}
-          {tryout && (
+        {accountError && <p role="alert">{accountError}</p>}
+        {code === "beranda" && <Home uid={uid} />}
+        {code === "masuk" && user === null && <SignIn />}
+        {protectedPage && user === null && <SignIn />}
+        {(protectedPage || code === "masuk") && user === undefined && (
+          <p role="status">Memeriksa sesi masuk…</p>
+        )}
+        <section hidden={!study && !(tryout && uid)} id="study">
+          {study && <Academy key={code} path={path} entries={entries} />}
+          {tryout && uid && (!reviewId || attempt) && (
             <TryOut
-              key={attempt?.id ?? pack.number}
+              key={uid + ":" + (attempt?.id ?? pack.number)}
               pack={pack}
               attempt={attempt}
+              uid={uid}
             />
           )}
+          {tryout && uid && reviewId && currentHistory && !attempt && (
+            <div>
+              <p>
+                {currentHistory.unavailable
+                  ? "Pembahasan belum bisa dimuat."
+                  : "Hasil tryout tidak ditemukan untuk akun ini."}
+              </p>
+              <a href="#riwayat">Kembali ke Riwayat</a>
+            </div>
+          )}
         </section>
-        {history && (
+        {uid && (history || (tryout && reviewId)) && !currentHistory && (
+          <p role="status">Memuat riwayat…</p>
+        )}
+        {history && uid && currentHistory && (
           <Records
-            key={path[0] ?? "latest"}
+            key={uid + ":" + (path[0] ?? "latest")}
             selectedId={path[0]}
-            {...{ guide, entries, unavailable }}
+            guide={guide}
+            entries={entries}
+            unavailable={currentHistory.unavailable}
+            retry={() => retryHistory((n) => n + 1)}
           />
         )}
       </main>
@@ -469,42 +569,14 @@ function route(event) {
   const code =
     requested === "evaluasi" && path[0] === "paket-1"
       ? "riwayat"
-      : links.some(([id]) => id === requested) || requested === "tryout"
+      : links.some(([id]) => id === requested) ||
+          ["tryout", "masuk"].includes(requested)
         ? requested
         : "beranda";
   if (requested === "evaluasi") history.replaceState(null, "", "#" + code);
   const pack = code === "tryout" ? getPackage(path[0] || 1) : null;
   if (code === "tryout" && !pack) {
     location.replace("#beranda");
-    return;
-  }
-  let entries = [];
-  let unavailable = false;
-  if (code === "riwayat" || code === "tryout") {
-    try {
-      for (const item of packages) {
-        if (item.questions) archiveTryOut(item, readPackageSession(item));
-      }
-      entries = read().sort(
-        (a, b) =>
-          (b.completedAt ?? Date.parse(b.date)) -
-          (a.completedAt ?? Date.parse(a.date)),
-      );
-    } catch {
-      unavailable = true;
-    }
-  }
-  if (
-    code === "tryout" &&
-    path[1] &&
-    !entries.some(
-      (entry) =>
-        entry.id === path[1] &&
-        entry.answers &&
-        (entry.packageNumber ?? 1) === pack.number,
-    )
-  ) {
-    location.replace("#riwayat");
     return;
   }
   const study = ["twk", "tiu", "tkp"].includes(code);
@@ -536,9 +608,7 @@ function route(event) {
   }
   document.body.classList.toggle("tiu", code === "tiu");
   document.body.classList.toggle("studying", study || code === "tryout");
-  flushSync(() =>
-    app.render(<App {...{ code, study, path, entries, unavailable, pack }} />),
-  );
+  flushSync(() => app.render(<App {...{ code, study, path, pack }} />));
   document.title =
     "BidikSKD • " +
     (study

@@ -567,13 +567,9 @@ function Calendar() {
     </div>
   );
 }
-export function Progress() {
-  let manual = [];
-  try {
-    manual = JSON.parse(localStorage.getItem("bidikskd-v1") || "[]");
-  } catch {}
+export function Progress({ entries = [] }) {
   const series = [
-    ...manual.reverse().map((r) => ({
+    ...entries.map((r) => ({
       name: r.name,
       date: r.date ?? day(0, new Date(r.completedAt)),
       value: r.scores[course.index],
@@ -587,7 +583,10 @@ export function Progress() {
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(-12);
   const [index, select] = useState(series.length - 1),
-    r = series[index];
+    r =
+      series[
+        Math.min(index < 0 ? series.length - 1 : index, series.length - 1)
+      ];
   return (
     <>
       <div className="heading">
