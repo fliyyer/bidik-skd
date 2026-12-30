@@ -1,0 +1,144 @@
+.foundation {
+  --accent: var(--ink);
+  --tone: color-mix(in srgb, var(--wash) 55%, var(--paper));
+}
+.night .foundation {
+  --accent: var(--blue);
+  --tone: var(--soft);
+}
+.conceptMap > div {
+  @apply bg-(color:--tone) text-(color:--accent);
+}
+.conceptMap > div:nth-child(2),
+.foundation .transfer {
+  background: color-mix(in srgb, var(--green) 9%, var(--paper));
+  @apply text-(color:--green);
+}
+.conceptMap > div:nth-child(3) {
+  background: color-mix(in srgb, #9964ed 11%, var(--paper));
+  @apply text-[#7040b0];
+}
+.night .conceptMap > div:nth-child(3) {
+  @apply text-[#d1b7ff];
+}
+.conceptMap b,
+.concept h3 span {
+  @apply text-[0.8em] font-extrabold;
+}
+.conceptMap strong {
+  @apply block text-[1.18em] leading-[1.32] my-[0.3em] mx-0 font-extrabold;
+}
+.conceptMap p,
+.dataKey,
+.foundation .limit {
+  @apply text-[0.92em];
+}
+.foundation .concept,
+.foundation .recap {
+  border-top: 1px solid var(--line);
+  @apply py-[1.25em] px-0;
+}
+.concept h3 span {
+  @apply inline-block mr-[0.75em] bg-(color:--tone) text-(color:--accent) py-[0.32em] px-[0.58em] rounded-[8px] whitespace-nowrap;
+}
+.foundation :is(h3, .csPhotos) + p,
+.foundation details p + p,
+.foundation .recap p {
+  @apply mt-[0.65em];
+}
+.foundation .csPhotos {
+  @apply my-[1em] mx-auto max-w-[760px];
+}
+.foundation summary,
+.foundation a {
+  @apply font-[750] text-[0.92em] text-(color:--accent) cursor-pointer py-[0.6em] px-0;
+}
+.foundation summary:hover,
+.foundation a:hover {
+  @apply underline;
+}
+.foundation details {
+  @apply mt-[0.6em];
+}
+.foundation .sourcePrompt {
+  border-left: 3px solid var(--accent);
+  @apply pl-[1em] mt-[0.6em] mb-[1em] mx-0;
+}
+.foundation .sourcePrompt ol {
+  @apply pl-[1.6em];
+}
+.foundation .reasoning,
+.foundation .transfer,
+.foundation .dataKey {
+  @apply p-[1.1em] rounded-[14px];
+}
+.foundation .reasoning {
+  @apply bg-(color:--tone);
+}
+.reasoning strong {
+  @apply text-[1.12em] text-(color:--accent);
+}
+.reasoning > b,
+.transfer summary {
+  @apply text-(color:--green);
+}
+.foundation .limit {
+  @apply my-[0.8em] mx-0;
+}
+.foundation .dataKey {
+  border: 1px solid var(--line);
+  @apply mb-[1.45em];
+}
+.dataKey dl {
+  @apply grid grid-cols-[repeat(6,minmax(0,1fr))] gap-[8px];
+}
+.dataKey dl > div {
+  grid-column: span 2;
+  @apply flex items-center gap-[0.65em] p-[0.7em] bg-(color:--tone) rounded-[10px];
+}
+.dataKey dl > div:nth-child(n + 4) {
+  grid-column: span 3;
+  @apply bg-(color:--base);
+}
+.dataKey dt {
+  @apply text-[1.2em] font-[850] text-(color:--accent);
+}
+.dataKey dd {
+  @apply m-0;
+}
+@container (max-width: 660px) {
+  .foundation .conceptMap,
+  .dataKey dl {
+    @apply grid-cols-[1fr];
+  }
+  .dataKey dl > div,
+  .dataKey dl > div:nth-child(n + 4) {
+    grid-column: auto;
+  }
+  .foundation .reasoning,
+  .foundation .transfer,
+  .foundation .dataKey,
+  .conceptMap > div {
+    @apply p-[0.8em];
+  }
+  .concept h3 span {
+    @apply table mb-[0.5em];
+  }
+  .foundation .sourcePrompt {
+    @apply pl-[0.55em];
+  }
+}
+@container (max-width: 380px) {
+  .foundation .dataGrid {
+    @apply text-[min(0.82em,4.6cqi)];
+  }
+  .foundation .dataGrid [role="row"] span {
+    @apply py-[6px] px-px;
+  }
+  .foundation .seatMap {
+    @apply text-[4.2cqi];
+  }
+  .foundation .pic61 {
+    @apply grid-cols-[1fr];
+  }
+}

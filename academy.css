@@ -1,0 +1,1270 @@
+.studying {
+  --paper: white;
+  --base: #f5f8fc;
+  --text: #162742;
+  --soft: #edf3ff;
+  --green: #007b65;
+  --shadow: 0 3px 8px #263e6304;
+  @apply text-(color:--text) bg-(color:--base);
+}
+#study {
+  @apply pb-[45px];
+}
+#canvas {
+  @apply scroll-mt-[16px];
+}
+#study :is(a, button, select) {
+  transition:
+    background 0.16s,
+    color 0.16s,
+    border-color 0.16s;
+}
+#study button:disabled {
+  @apply cursor-default;
+}
+#study button:disabled:not(.option button) {
+  @apply opacity-52;
+}
+#study .primary {
+  @apply inline-flex flex-none text-white bg-[#2454df] min-h-[46px] h-auto leading-[1.4] justify-center;
+}
+#study .primary:hover {
+  @apply bg-[#153db5];
+}
+#study p,
+#study small {
+  @apply wrap-anywhere;
+}
+.subbar,
+.links,
+.heading,
+.split,
+.topicRow,
+.rewards,
+.rewards span,
+.goalRow,
+.award,
+.readingTools,
+.mastery,
+.ratings {
+  @apply flex items-center gap-[14px];
+}
+.subbar,
+.heading,
+.split {
+  @apply justify-between;
+}
+.subbar {
+  @apply mt-0 mb-[28px] mx-0 py-[12px] px-0;
+  border-bottom: 1px solid var(--line);
+}
+.links {
+  @apply gap-[4px];
+}
+.links a,
+#theme,
+.readingTools button,
+.mastery button {
+  @apply py-[11px] px-[14px] rounded-[10px] text-[14px] text-(color:--muted) gap-[8px];
+}
+.links a[aria-current],
+.links a:hover,
+#theme:hover,
+.readingTools button[aria-pressed="true"],
+.mastery button[aria-pressed="true"],
+.readingTools .hasNote {
+  @apply bg-(color:--soft) text-(color:--blue);
+}
+.links a[aria-current] {
+  box-shadow: inset 0 0 0 1px #628beb32;
+}
+#theme,
+.goal button#changeGoal {
+  @apply w-[40px] h-[40px] flex-none p-0;
+}
+.heading {
+  @apply mb-[24px] flex-wrap;
+}
+.heading h1 {
+  @apply text-(color:--text) text-[clamp(26px,2.4vw,36px)];
+}
+.heading select {
+  @apply w-auto max-w-full m-0;
+}
+.rewards span {
+  @apply gap-[7px] font-bold;
+}
+.rewards svg {
+  @apply text-[#db580c] fill-[#ffb344] w-[22px] h-[22px];
+}
+.rewards span + span svg {
+  @apply text-[#d69900] fill-[#ffda52];
+}
+.homeGrid,
+.dual,
+.examLayout {
+  @apply grid items-start gap-[24px] grid-cols-[minmax(0,2.3fr)_minmax(314px,1fr)];
+}
+.dual {
+  @apply grid-cols-[repeat(2,minmax(0,1fr))] items-stretch;
+}
+.homeGrid > div {
+  @apply min-w-0;
+}
+.panel,
+.shortcuts a {
+  @apply rounded-[18px];
+  border: 1px solid var(--line);
+  @apply bg-(color:--paper) p-[clamp(21px,2vw,31px)];
+  box-shadow: var(--shadow);
+  @apply min-w-0;
+}
+.panel h2 {
+  @apply text-[20px] leading-[1.4];
+}
+.panel > p,
+.caption {
+  @apply text-(color:--muted) text-[15px] leading-[1.7] my-[13px] mx-0;
+}
+.panel small,
+.shortcuts small {
+  @apply text-[13px] leading-[1.55] font-medium;
+}
+.welcome {
+  @apply py-[34px] px-[38px] rounded-[20px];
+  background: #e9f3ff url(/monas.svg) right bottom/auto 100% no-repeat;
+  @apply text-[#102957];
+}
+.welcome > div {
+  @apply text-[12px] font-extrabold tracking-[1.7px] text-[#2858a7];
+}
+.welcome h2 {
+  @apply block text-[clamp(30px,2.6vw,42px)] mt-[12px] mb-[6px] mx-0 tracking-[-1.3px] max-w-[60%] leading-[1.18];
+}
+.welcome p {
+  @apply text-[#415b81] text-[16px] font-[550];
+}
+.welcome .primary {
+  @apply mt-[24px] gap-[20px];
+}
+.shortcuts {
+  @apply grid grid-cols-[repeat(3,1fr)] gap-[16px] my-[22px] mx-0;
+}
+.shortcuts a {
+  @apply relative block p-[21px];
+}
+.shortcuts a > svg {
+  @apply absolute right-[16px] top-[19px] text-(color:--muted);
+}
+.shortcuts span,
+.topicIcon,
+.award > svg:first-child {
+  @apply grid place-items-center;
+  background: var(--tint, #eee9ff);
+  @apply text-[color:var(--shade,#7442df)] w-[46px] h-[46px] rounded-[14px] flex-none;
+}
+.shortcuts a:nth-child(2) {
+  --tint: #d9f7f0;
+  --shade: #00715b;
+}
+.shortcuts a:nth-child(3) {
+  --tint: #ffebd9;
+  --shade: #bd4d12;
+}
+.shortcuts span svg,
+.topicIcon svg {
+  @apply w-[24px] h-[24px];
+}
+.shortcuts b {
+  @apply text-[17px] mt-[16px] block tracking-[-0.4px];
+}
+.shortcuts a:hover {
+  border-color: #8eacf8;
+  @apply text-(color:--blue);
+}
+.topicRow {
+  @apply py-[17px] px-0;
+  border-bottom: 1px solid var(--line);
+  @apply text-[16px] wrap-anywhere;
+}
+.topicRow:first-of-type {
+  @apply mt-[8px];
+}
+.topicRow:last-child {
+  @apply pb-0;
+  border: 0;
+}
+.topicRow:hover,
+.action,
+.heading a,
+.verdict a {
+  @apply text-(color:--blue);
+}
+.topicRow span:nth-child(2) {
+  @apply min-w-0;
+}
+.topicRow span:nth-child(3) {
+  @apply ml-auto text-[13px] text-(color:--muted) whitespace-nowrap;
+}
+.topicRow > svg {
+  @apply text-(color:--muted);
+}
+.goalRow {
+  @apply gap-[18px] mt-[24px] mb-[30px] mx-0 min-h-[98px];
+}
+.goalRow strong {
+  @apply text-[17px] tracking-[-0.4px];
+}
+.ring {
+  @apply flex-none w-[98px] aspect-square rounded-[50%] grid place-items-center;
+  background:
+    radial-gradient(closest-side, var(--paper) 77%, transparent 79%),
+    conic-gradient(var(--blue) var(--amount), var(--soft) 0);
+}
+.ring strong {
+  @apply text-[21px];
+}
+.week,
+#calendar {
+  @apply grid grid-cols-[repeat(7,1fr)] gap-[6px] my-[18px] mx-0 text-center text-(color:--muted) text-[12px];
+}
+.week b,
+#calendar button {
+  @apply grid place-items-center rounded-[50%] mt-[7px] mb-0 mx-auto bg-(color:--base) w-[min(36px,100%)] h-auto aspect-square;
+  border: 0;
+  @apply p-0 text-(color:--text) text-[13px];
+}
+.week .today,
+#calendar .today {
+  box-shadow: inset 0 0 0 2px var(--blue);
+  @apply text-(color:--blue);
+}
+.week .played,
+#calendar .played {
+  @apply bg-[#d3f7ed] text-[#006450];
+}
+.panel > .action {
+  @apply mt-[21px];
+}
+.awards,
+.sessions {
+  @apply mt-[22px];
+}
+.award {
+  @apply mt-[19px];
+}
+.award > svg:first-child {
+  @apply p-[10px] bg-(color:--base) text-(color:--muted);
+}
+.won > svg:first-child {
+  @apply bg-[#fff0c0] text-[#9c6500];
+}
+.won > svg:last-child {
+  @apply ml-auto text-(color:--green);
+}
+#month {
+  @apply text-[16px];
+}
+#calendar button:hover {
+  @apply bg-(color:--soft);
+}
+.plot {
+  @apply flex relative gap-[10px] h-[200px] py-0 px-[8px] mt-[48px] mb-[38px] mx-0 items-end;
+  border-bottom: 1px solid var(--line);
+}
+.plot:before {
+  content: "";
+  @apply absolute w-full bottom-[var(--limit,43.333%)];
+  border-top: 2px dashed #e9a037;
+  @apply left-0 pointer-events-none z-1;
+}
+.plot button {
+  @apply relative flex-1 max-w-[58px] min-h-[3px] h-[var(--h)] bg-[#8cacfb] rounded-[6px_6px_0_0] p-0;
+  border: 0;
+}
+.plot button.selected,
+.plot button:hover {
+  @apply bg-(color:--blue);
+}
+.plot span,
+.plot small {
+  @apply absolute text-[12px] text-(color:--text) top-[-22px] whitespace-nowrap;
+}
+.plot small {
+  @apply top-full text-[11px];
+}
+.dual label {
+  @apply text-[14px] mt-[20px];
+}
+.dual .primary {
+  @apply mt-[24px] mb-[10px] mx-0 w-full;
+}
+.sessions > a:not(.topicRow) {
+  @apply py-[16px] px-0 justify-between;
+  border-bottom: 1px solid var(--line);
+}
+.practice,
+.deck,
+.caption {
+  @apply max-w-[940px] mx-auto;
+}
+.deck {
+  @apply p-[clamp(18px,3vw,48px)];
+}
+#flip {
+  @apply my-[25px] mx-0;
+}
+.flipCard {
+  @apply w-full flex flex-col;
+  background: linear-gradient(155deg, var(--tint), #f9fbff);
+  @apply p-[clamp(20px,5vw,70px)] rounded-[22px];
+  border: 1px solid var(--tint);
+  @apply min-h-[360px] h-auto gap-[24px] leading-[1.6] text-[#15294d] text-[19px];
+}
+.flipCard:hover {
+  @apply bg-(color:--tint) text-[#15294d];
+}
+.flipCard span:first-child,
+.flipCard small {
+  @apply flex items-center gap-[8px] text-(color:--shade) font-[750] text-[15px];
+}
+.flipCard strong {
+  @apply text-[clamp(24px,2.4vw,36px)] leading-[1.4] tracking-[-0.9px];
+}
+#ratings {
+  @apply flex justify-center gap-[12px] text-center text-(color:--muted);
+}
+#ratings button {
+  @apply flex-1 h-auto py-[14px] px-[5px] bg-[#ffeae6] text-[#a32517];
+  border: 0;
+}
+#ratings button:nth-child(2) {
+  @apply bg-[#fff1c4] text-[#835300];
+}
+#ratings button:last-child {
+  @apply bg-[#d6f8ec] text-[#00614f];
+}
+#ratings button:hover {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.practice .split {
+  @apply mb-[24px];
+}
+.verdict {
+  @apply bg-(color:--soft) p-[15px] flex justify-between rounded-[12px] my-[14px] mx-0 gap-[12px];
+}
+.examLayout {
+  @apply grid-cols-[295px_minmax(0,1fr)];
+}
+.map {
+  @apply p-[20px] sticky top-[14px];
+}
+.numbers {
+  @apply grid grid-cols-[repeat(5,1fr)] gap-[8px] mb-[18px];
+}
+.numbers button {
+  @apply p-0 h-[40px];
+}
+.numbers .filled,
+.option.chosen button {
+  @apply bg-(color:--soft) text-(color:--blue);
+}
+.numbers .good {
+  @apply bg-[#2454df] text-white;
+}
+.numbers .bad {
+  @apply bg-[#e2edff] text-[#173b86];
+}
+.numbers [aria-current] {
+  outline: 2px solid var(--blue);
+}
+#clock {
+  @apply tabular-nums;
+}
+.question {
+  @apply mt-[22px];
+}
+.option.chosen {
+  border-color: var(--blue);
+}
+.option.chosen b {
+  @apply text-white bg-(color:--blue);
+}
+#study details {
+  border-bottom: 1px solid var(--line);
+  @apply py-[18px] px-0;
+}
+#study summary {
+  @apply cursor-pointer font-[650] text-[16px] leading-[1.6];
+}
+.readingTools,
+.mastery {
+  @apply flex-wrap gap-[8px] mt-[16px] mb-[24px] mx-0;
+}
+.stagebar {
+  @apply mb-0;
+}
+.readingTools button,
+.mastery button {
+  @apply font-[650] py-[8px] px-[12px] h-[39px];
+}
+#smaller {
+  @apply ml-auto;
+}
+#notepad,
+#hint {
+  @apply my-[16px] mx-0;
+}
+#notepad textarea {
+  @apply block mt-[10px] w-full p-[14px] resize-y;
+  font: inherit;
+  @apply text-[16px] leading-[1.6];
+  border: 1px solid var(--line);
+  @apply rounded-[10px] bg-(color:--base) text-(color:--text);
+}
+.marking .sheet :is(p, h3) {
+  @apply cursor-crosshair;
+}
+.marking .sheet :is(p, h3):hover {
+  outline: 1px dashed #d99f14;
+}
+.sheet .highlighted,
+.night .sheet .highlighted {
+  @apply bg-[#fff0a8] text-[#4a3908] rounded-[4px];
+}
+.mastery {
+  @apply mt-[26px] mb-0 mx-0;
+}
+.mastery b {
+  @apply mr-auto;
+}
+.focusMode
+  :is(
+    header,
+    .subbar,
+    .toc,
+    .landscape,
+    .mobileProgress,
+    .reader select,
+    .foot
+  ) {
+  @apply hidden;
+}
+.focusMode .library {
+  @apply block m-auto max-w-[1060px];
+}
+.focusMode .readingTools {
+  @apply sticky top-0 py-[8px] px-0 bg-(color:--paper) z-2;
+}
+.night {
+  @apply scheme-dark;
+  --paper: #18243a;
+  --base: #0f182a;
+  --soft: #253a60;
+  --text: #eff5ff;
+  --muted: #b0c0d9;
+  --blue: #94baff;
+  --line: #30415f;
+  --green: #77e5bb;
+}
+.night :is(header, .panel, .toc, .chapter, .shortcuts a, .sheet, dialog),
+.night button:not(.primary, .flipCard, .filled, .good, .bad, [data-rank]),
+.night select {
+  @apply bg-(color:--paper) text-(color:--text);
+  border-color: var(--line);
+}
+.night .sheet :is(p, h2, h3),
+.night .eyeline,
+.night .compare b,
+.night .topicRow,
+.night .sheet .option button {
+  @apply text-(color:--text);
+}
+.night .steps > div,
+.night .feedback,
+.night .toc a[aria-current],
+.night .toc a:hover,
+.night nav a:hover,
+.night .option button:enabled:hover,
+.night .chosen button {
+  @apply bg-(color:--soft);
+}
+.night .option {
+  border-color: var(--line);
+}
+.night .option.correct,
+.night .option.correct button {
+  @apply bg-[#234c94] text-white;
+}
+.night .option.incorrect,
+.night .option.incorrect button {
+  @apply bg-[#233d66] text-[#e2edff];
+}
+.night .links a[aria-current],
+.night .readingTools button[aria-pressed="true"],
+.night .mastery button[aria-pressed="true"] {
+  @apply bg-(color:--soft) text-(color:--blue);
+}
+.night .landscape,
+.night .welcome {
+  @apply bg-[#213963];
+  background-image:
+    linear-gradient(90deg, #213963 35%, #21396344), url(/monas.svg);
+}
+.night :is(.landscape, .welcome) :is(div, h1, h2, p) {
+  @apply text-[#f4f8ff];
+}
+.night #calendar .played {
+  @apply bg-[#155b51] text-[#afffea];
+}
+.night .numbers button.filled {
+  @apply text-(color:--text) bg-[#314c88];
+}
+.night .sheet p.highlighted,
+.night .sheet h3.highlighted {
+  @apply text-[#4a3908];
+}
+@media (max-width: 1260px) {
+  .links a {
+    @apply text-[13px] p-[10px] gap-[6px];
+  }
+  .welcome {
+    background-size: 61% auto;
+    @apply p-[30px];
+  }
+  .homeGrid {
+    @apply gap-[18px];
+  }
+  .shortcuts {
+    @apply gap-[12px];
+  }
+  .shortcuts a {
+    @apply p-[16px];
+  }
+  .shortcuts b {
+    @apply text-[15px];
+  }
+  .goalRow {
+    @apply gap-[12px];
+  }
+  .ring {
+    @apply w-[78px];
+  }
+}
+@media (max-width: 1050px) {
+  .links {
+    @apply overflow-x-auto;
+    scrollbar-width: thin;
+    @apply whitespace-nowrap p-[2px];
+  }
+  .subbar {
+    @apply gap-[6px] mb-[20px];
+  }
+  .homeGrid {
+    @apply grid-cols-[1fr];
+  }
+  .homeGrid > div:nth-child(2) {
+    @apply grid grid-cols-[repeat(2,minmax(0,1fr))] gap-[18px];
+  }
+  .awards {
+    @apply mt-0;
+  }
+  .welcome {
+    background-size: auto 100%;
+  }
+  .examLayout {
+    @apply flex flex-col gap-[14px];
+  }
+  .examLayout .panel {
+    @apply w-full;
+  }
+  .map {
+    @apply static flex items-center gap-[8px] flex-wrap;
+  }
+  .map p {
+    @apply my-0 mr-0 ml-auto;
+  }
+  .map .numbers {
+    @apply order-4 grid-cols-[repeat(10,1fr)] w-full mt-[4px] mb-0 mx-0;
+  }
+  .numbers button {
+    @apply h-[32px] text-[12px];
+  }
+}
+@media (max-width: 820px) {
+  .subbar {
+    @apply py-[6px] px-0 mb-[16px];
+  }
+  .links {
+    @apply grid grid-cols-[repeat(4,1fr)] flex-1 gap-[2px] overflow-visible;
+  }
+  .subbar {
+    @apply relative;
+  }
+  .links a {
+    @apply py-[10px] px-[4px] justify-center;
+  }
+  #theme {
+    @apply absolute bottom-[8px] right-0 w-[calc(25%_-_4px)] h-[35px];
+    border: 0;
+    @apply bg-transparent;
+  }
+  .welcome {
+    background-size: 64% auto;
+  }
+  .dual {
+    @apply grid-cols-[1fr];
+  }
+  .readingTools {
+    @apply gap-[5px];
+  }
+  .readingTools button {
+    @apply py-[7px] px-[9px] text-[13px];
+  }
+}
+@media (max-width: 700px) {
+  .homeGrid > div:nth-child(2) {
+    @apply block;
+  }
+  .awards {
+    @apply mt-[16px];
+  }
+  .readingTools button {
+    @apply h-[38px];
+  }
+  .readingTools button span {
+    @apply hidden;
+  }
+  #smaller {
+    @apply ml-0;
+  }
+  .heading {
+    @apply my-[16px] mx-0 gap-[10px];
+  }
+  .panel {
+    @apply p-[18px];
+  }
+  .panel h2 {
+    @apply text-[17px];
+  }
+  .split,
+  .topicRow {
+    @apply gap-[9px];
+  }
+  .topicRow {
+    @apply text-[14px];
+  }
+  .topicRow span:nth-child(3),
+  .panel small,
+  .shortcuts small,
+  .split a {
+    @apply text-[12px];
+  }
+  .rewards {
+    @apply text-[13px];
+  }
+  .rewards svg {
+    @apply w-[18px] h-[18px];
+  }
+  .welcome {
+    @apply p-[22px] min-h-[220px];
+    background-size: auto 144px;
+  }
+  .welcome h2 {
+    @apply max-w-full text-[27px];
+  }
+  .welcome p {
+    @apply text-[14px];
+  }
+  .welcome .primary {
+    @apply mt-[20px] gap-[6px] text-[13px];
+  }
+  .shortcuts {
+    @apply flex flex-col gap-[9px] my-[14px] mx-0;
+  }
+  .shortcuts a {
+    @apply grid grid-cols-[42px_1fr_auto] gap-[1px_12px] py-[13px] px-[16px];
+  }
+  .shortcuts span {
+    grid-row: 1/3;
+    @apply w-[42px] h-[42px];
+  }
+  .shortcuts b,
+  .shortcuts small {
+    grid-column: 2;
+    @apply m-0;
+  }
+  .shortcuts a > svg {
+    @apply top-[24px];
+  }
+  .links a {
+    @apply flex-col text-[11px] gap-[4px] py-[7px] px-px;
+  }
+  #theme {
+    @apply h-[50px];
+  }
+  .subbar {
+    @apply mb-[12px];
+  }
+  .map .numbers {
+    @apply gap-[4px];
+  }
+  .map {
+    @apply p-[12px];
+  }
+  .map p,
+  .map button {
+    @apply text-[12px];
+  }
+  .map #finish {
+    @apply py-0 px-[8px] h-[34px];
+  }
+  .map .numbers button {
+    @apply h-[28px] text-[11px];
+  }
+  .dual {
+    @apply gap-[14px];
+  }
+  .practice .pager button {
+    @apply text-[13px] p-[9px];
+  }
+  .plot {
+    @apply gap-[3px];
+  }
+  .plot small {
+    @apply text-[9px];
+    writing-mode: vertical-rl;
+  }
+  .plot span {
+    @apply text-[10px];
+  }
+  .flipCard {
+    @apply min-h-[300px] text-[16px];
+  }
+  #ratings {
+    @apply gap-[6px] text-[13px];
+  }
+  .mastery b {
+    @apply w-full;
+  }
+  .mastery button {
+    @apply text-[13px];
+  }
+  .deck .split {
+    @apply text-[12px];
+  }
+}
+@media (max-width: 510px) {
+  .welcome {
+    @apply min-h-[265px];
+    background-size: auto 133px;
+  }
+  .welcome .primary {
+    @apply mt-[15px];
+  }
+  .links a {
+    @apply text-[10px];
+  }
+  .links a:nth-child(5) {
+    @apply whitespace-normal text-center leading-[1.08];
+  }
+  .readingTools {
+    @apply grid grid-cols-[repeat(3,1fr)];
+  }
+  .readingTools button {
+    @apply py-[6px] px-[2px];
+  }
+  .readingTools button span {
+    @apply inline;
+  }
+  .panel h2 {
+    @apply text-[16px];
+  }
+  .sheet .steps > div {
+    @apply p-[14px] gap-[10px];
+  }
+  .steps b {
+    @apply w-[30px] h-[30px] text-[16px];
+  }
+  .goalRow {
+    @apply min-h-[80px];
+  }
+}
+.catalogue {
+  @apply grid grid-cols-[repeat(3,minmax(0,1fr))] gap-[18px] items-start;
+}
+.catalogue .topicRow > svg {
+  @apply ml-auto;
+}
+@media (max-width: 1120px) {
+  .catalogue {
+    @apply grid-cols-[1fr];
+  }
+}
+@media (max-width: 700px) {
+  .welcome {
+    @apply pb-[116px] min-h-0;
+    background-size: auto 128px;
+  }
+  .welcome h2 {
+    @apply text-[25px];
+  }
+  .welcome > div {
+    @apply text-[11px];
+  }
+  .links a {
+    @apply text-[12px];
+  }
+  .links a:nth-child(5) {
+    @apply text-[11px] whitespace-normal text-center;
+  }
+  .panel .topicRow {
+    @apply gap-[7px];
+  }
+  .progress {
+    @apply text-[12px];
+  }
+}
+@media (max-width: 380px) {
+  .links a {
+    @apply text-[11px];
+  }
+  .topicRow .topicIcon {
+    @apply w-[36px] h-[36px];
+  }
+  .topicRow span:nth-child(3) {
+    @apply whitespace-normal min-w-[50px] text-right;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #study :is(a, button, select) {
+    transition: none;
+  }
+}
+.tiu .welcome,
+.tiu .landscape,
+.night.tiu .welcome,
+.night.tiu .landscape {
+  background-image: url(/tiu.svg);
+  background-size: auto 96%;
+}
+.tiu .welcome h2 {
+  @apply max-w-[55%];
+}
+.tiu .landscape h1 {
+  @apply max-w-[68%];
+}
+.quickList {
+  @apply grid gap-[20px] grid-cols-[repeat(3,minmax(0,1fr))] items-start;
+}
+.quickList .sheet {
+  @apply text-[16px] mt-[18px];
+}
+.quickList small {
+  @apply pl-[20px];
+}
+.quickList details[open] summary {
+  @apply text-(color:--blue);
+}
+.fastExample {
+  @apply my-[24px] mx-0;
+}
+.fastExample h3 {
+  @apply mb-[14px];
+}
+.working {
+  @apply my-[18px] mx-0 bg-(color:--soft) py-[12px] px-[20px] rounded-[14px];
+  counter-reset: line;
+}
+.working p {
+  @apply flex items-baseline gap-[12px] py-[10px] px-0 tabular-nums;
+}
+.working p::before {
+  content: counter(line);
+  counter-increment: line;
+  @apply flex-none text-center bg-(color:--paper) text-(color:--blue) text-[14px] font-extrabold w-[26px] leading-[26px] rounded-[50%];
+}
+.working p:last-child {
+  @apply font-extrabold text-(color:--green);
+}
+.tiu .example a {
+  @apply mt-[16px];
+}
+.tiu .sheet > .answers {
+  @apply mt-[24px];
+}
+.tile {
+  @apply block w-[clamp(52px,6vw,78px)] h-auto flex-none;
+}
+.pattern {
+  @apply flex gap-[8px] items-center flex-wrap my-[20px] mx-0 max-w-full;
+}
+.pattern > span {
+  @apply flex items-center gap-[10px];
+}
+.pattern > span + span {
+  @apply pl-[14px];
+  border-left: 2px solid var(--line);
+}
+.pattern.gridDots {
+  @apply grid grid-cols-[repeat(3,max-content)];
+}
+.tiu .option:has(.tile) button {
+  @apply py-[10px] px-[18px];
+}
+.tiu .option:has(.tile) button .tile {
+  @apply w-[62px];
+}
+.tiu .map .numbers {
+  @apply grid-cols-[repeat(5,1fr)];
+}
+@media (min-width: 821px) and (max-width: 1130px) {
+  .tiu .links a {
+    @apply text-[13px] py-[9px] px-[7px];
+  }
+  .tiu .links svg {
+    @apply hidden;
+  }
+}
+@media (max-width: 1250px) {
+  .quickList {
+    @apply grid-cols-[1fr];
+  }
+  .tiu .welcome,
+  .tiu .landscape,
+  .night.tiu .welcome,
+  .night.tiu .landscape {
+    background-size: 46% auto;
+  }
+}
+@media (max-width: 1050px) {
+  .tiu .map .numbers {
+    @apply grid-cols-[repeat(7,1fr)];
+  }
+}
+@media (max-width: 820px) {
+  .tiu .links {
+    @apply pr-[40px];
+  }
+  .tiu #theme {
+    @apply right-0 top-[calc(50%_-_20px)] w-[38px] h-[40px] bg-(color:--paper);
+  }
+  .tiu .links a {
+    @apply text-[11px] whitespace-normal text-center;
+  }
+  .tiu .links a:nth-child(6) {
+    @apply text-[10px];
+  }
+}
+@media (max-width: 760px) {
+  .tiu .landscape,
+  .night.tiu .landscape {
+    background-size: auto 115px;
+  }
+  .tiu .landscape h1 {
+    @apply max-w-full text-[25px];
+  }
+  .tiu .landscape {
+    @apply pb-[120px];
+  }
+  .tiu .pattern .tile {
+    @apply w-[clamp(37px,12vw,60px)];
+  }
+  .pattern {
+    @apply gap-[5px];
+  }
+  .pattern > span + span {
+    border: 0;
+    @apply pl-0;
+  }
+  .tiu .map .numbers button {
+    @apply h-[31px];
+  }
+}
+@media (max-width: 560px) {
+  .tiu .welcome,
+  .night.tiu .welcome {
+    background-size: auto 136px;
+  }
+  .tiu .welcome h2 {
+    @apply max-w-full;
+  }
+  .tiu .welcome {
+    @apply pb-[124px];
+  }
+  .tiu .sheet .working {
+    @apply p-[9px];
+  }
+}
+@media (max-width: 380px) {
+  .tiu .links a {
+    @apply text-[10px];
+  }
+  .pattern {
+    @apply gap-[3px];
+  }
+  .tiu .pattern .tile {
+    @apply w-[36px];
+  }
+}
+.tiu .pattern.gridDots .tile {
+  @apply w-[clamp(58px,19vw,84px)];
+}
+.tiu .pattern.gridDots {
+  @apply gap-[7px] mx-auto w-[max-content];
+}
+.tiu .pattern:not(.gridDots) {
+  @apply justify-center;
+}
+.tiu .sheet:has(.pattern) .answers:not(:has(.option p:not([hidden]))),
+.tiu .question:has(.pattern):not(:has(.option p)) {
+  @apply grid grid-cols-[repeat(5,minmax(0,1fr))] gap-[9px];
+}
+.tiu .question:has(.pattern) > :is(.eyeline, h3) {
+  grid-column: 1/-1;
+}
+.tiu .sheet:has(.pattern) .option:not(:has(p:not([hidden]))) button {
+  @apply flex-col py-[10px] px-[2px] items-center gap-[6px];
+}
+.tiu .sheet:has(.pattern) .option:not(:has(p:not([hidden]))) button .tile {
+  @apply w-[clamp(36px,9vw,70px)];
+}
+.tiu .sheet:has(.pattern) .option:not(:has(p:not([hidden]))) b {
+  @apply text-[15px] w-[27px] h-[27px];
+}
+.quizPaper .questionTip {
+  @apply py-[15px] px-[16px] rounded-[12px] bg-(color:--soft) my-[16px] mx-0;
+}
+@media (max-width: 510px) {
+  .tiu .sheet:has(.pattern) .answers:not(:has(.option p:not([hidden]))),
+  .tiu .question:has(.pattern):not(:has(.option p)) {
+    @apply gap-[4px];
+  }
+  .tiu .pattern:not(.gridDots) .tile {
+    @apply w-[clamp(40px,13vw,60px)];
+  }
+  .tiu .sheet:has(.pattern) .option:not(:has(p:not([hidden]))) button .tile {
+    @apply w-[clamp(35px,11vw,56px)];
+  }
+}
+.labBanner,
+.labHero,
+.labBanner > div,
+.labFilters,
+.labRow > div,
+.givens > span {
+  @apply flex items-center gap-[14px];
+}
+.labBanner,
+.labHero,
+.labLink {
+  @apply bg-(color:--soft) py-[20px] px-[24px] rounded-[16px] my-[18px] mx-0 leading-[1.5];
+}
+.labBanner,
+.labHero {
+  @apply justify-between flex-wrap;
+}
+.labBanner > div {
+  @apply mr-auto;
+}
+.labBanner > div > svg {
+  @apply text-(color:--blue) w-[28px] h-[28px];
+}
+.labBanner b {
+  @apply text-[17px];
+}
+.labBanner a,
+.labLink,
+.extraTips a {
+  @apply text-(color:--blue);
+}
+.labHero > div {
+  @apply flex-1 min-w-[min(320px,100%)];
+}
+.labHero h2 {
+  @apply text-[23px];
+}
+.labHero p,
+.labRow p,
+.decision p {
+  @apply leading-[1.65] text-(color:--muted) text-[16px] mt-[6px];
+}
+.labFilters {
+  @apply gap-[8px] flex-wrap mt-[18px] mb-[24px] mx-0;
+}
+.labFilters a {
+  @apply bg-(color:--paper);
+  border: 1px solid var(--line);
+  @apply rounded-[10px] py-[10px] px-[14px];
+}
+.labFilters [aria-current],
+.labFilters a:hover {
+  @apply text-(color:--blue) bg-(color:--soft);
+  border-color: var(--blue);
+}
+.patternGroup {
+  @apply mt-[18px];
+}
+.patternGroup h2 {
+  @apply mb-[16px];
+}
+.labRow {
+  @apply py-[18px] px-0;
+  border-top: 1px solid var(--line);
+}
+.labRow:last-child {
+  @apply pb-0;
+}
+.labRow span,
+.givens b {
+  @apply bg-(color:--soft) text-(color:--blue) py-[5px] px-[10px] font-[750] text-[13px] rounded-[7px] flex-none;
+}
+.labRow b {
+  @apply text-[17px];
+}
+.labRow button {
+  @apply ml-auto flex-none text-(color:--blue) h-[39px];
+}
+.labRow p {
+  @apply max-w-[85ch];
+}
+.decision {
+  @apply bg-(color:--soft) p-[20px] rounded-[14px] mb-[18px] text-[17px];
+}
+.givens,
+.givens > span {
+  @apply grid gap-[10px] my-[13px] mx-0;
+}
+.givens > span {
+  @apply flex m-0 items-baseline font-[550];
+}
+.extraTips {
+  @apply my-[20px] mx-0;
+  border-top: 1px solid var(--line);
+  @apply pt-[20px];
+}
+.extraTips a {
+  @apply mt-[15px] mb-[5px] mx-0;
+}
+.dataGrid {
+  @apply block my-[18px] mx-0 max-w-[560px] text-[0.92em] tabular-nums bg-(color:--line);
+  border: 1px solid var(--line);
+  @apply rounded-[10px] overflow-hidden font-[550];
+}
+.dataGrid > [role="row"] {
+  @apply grid grid-cols-[repeat(var(--cols),minmax(0,1fr))] gap-px;
+}
+.dataGrid > [role="row"] + span {
+  @apply mt-px;
+}
+.dataGrid [role="row"] span {
+  @apply py-[8px] px-[6px] text-center bg-(color:--paper);
+}
+.dataGrid [role="row"]:first-child span {
+  @apply bg-(color:--soft) text-(color:--blue) font-extrabold;
+}
+.seatMap {
+  @apply block relative w-[min(380px,100%)] aspect-[1.48] my-[16px] mx-auto text-[clamp(11px,2vw,15px)] font-bold;
+}
+.seatMap:before {
+  content: "";
+  @apply absolute;
+  inset: 19% 22%;
+  border: 2px dashed var(--blue);
+  @apply rounded-[50%];
+}
+.seatMap span {
+  @apply absolute;
+  transform: translate(-50%, -50%);
+  @apply bg-(color:--paper) py-[3px] px-[6px] rounded-[6px];
+}
+.seatMap span:is(:nth-child(3), :nth-child(6)) {
+  @apply text-white bg-[#2454df];
+}
+.tiu .sheet.question:has(.complex):not(:has(.option p)) {
+  @apply grid-cols-[repeat(auto-fit,minmax(min(120px,100%),1fr))];
+}
+.tiu .sheet.question:has(.complex) .option button .tile.complex {
+  @apply w-[min(110px,100%)];
+}
+.tiu .sheet.question .pattern .tile.complex {
+  @apply w-[clamp(68px,9vw,112px)];
+}
+.tiu .sheet.question:has(.complex) .option:has(p) button .tile.complex {
+  @apply w-[106px];
+}
+.tiu .sheet .pattern:has(.complex) {
+  @apply gap-[7px] flex-wrap;
+}
+@media (max-width: 700px) {
+  .labRow > div {
+    @apply grid grid-cols-[1fr_auto] gap-[8px];
+  }
+  .labRow span {
+    @apply justify-self-start;
+  }
+  .labRow b {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .labRow button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .labFilters a {
+    @apply text-[12px] p-[9px];
+  }
+  .labRow p,
+  .labHero p,
+  .decision p {
+    @apply text-[15px];
+  }
+  .labHero,
+  .labBanner,
+  .decision {
+    @apply p-[16px];
+  }
+  .dataGrid {
+    @apply text-[clamp(12px,3.4vw,16px)];
+  }
+  .dataGrid [role="row"] span {
+    @apply py-[8px] px-[2px];
+  }
+  .tiu .sheet.question:has(.complex):not(:has(.option p)) {
+    @apply grid-cols-[repeat(3,minmax(0,1fr))] gap-[6px];
+  }
+  .tiu .sheet.question .pattern .tile.complex {
+    @apply w-[clamp(60px,21vw,100px)];
+  }
+  .tiu .sheet.question .pattern:has(.complex) > span + span {
+    @apply p-0;
+    border: 0;
+  }
+}
+.tiu .sheet.question[data-ref="61"]:has(.complex):not(:has(.option p)) {
+  @apply grid-cols-[repeat(auto-fit,minmax(min(152px,100%),1fr))];
+}
+.tiu .sheet.question[data-ref="61"]:has(.complex) .option button .tile.complex {
+  @apply w-[min(150px,100%)];
+}
+@media (max-width: 560px) {
+  .tiu .sheet.question[data-ref="61"]:has(.complex):not(:has(.option p)) {
+    @apply grid-cols-[repeat(2,minmax(0,1fr))];
+  }
+}
+
+.tkp-topic-row {
+  @apply grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2;
+}
+.tkp-topic-row .topicRow {
+  @apply min-w-0;
+}
+.tkp-topic-row > .action {
+  @apply shrink-0;
+}
+
+@media (min-width: 701px) {
+  .welcome[data-course="tkp"] p {
+    @apply max-w-[60%];
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "bidikskd",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test",
+    "dev": "vite",
+    "build": "vite build",
+    "check": "node check.js && node academy-check.js && node inspect.js && node tiu-check.js && node pattern-check.js && node tkp-check.js",
+    "images": "tsx generate.js",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "html-react-parser": "^6.1.15",
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/node": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.18"
+  },
+  "type": "module"
+}

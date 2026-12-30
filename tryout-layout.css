@@ -1,0 +1,154 @@
+.tryout-page {
+  display: grid;
+  gap: 16px;
+  margin-block: 24px 48px;
+}
+
+.tryout-back {
+  width: fit-content;
+  color: #244a9d;
+}
+
+.tryout-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  padding: 24px;
+  box-shadow: 0 3px 10px #263e6308;
+}
+
+.tryout-overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 24px;
+  background: linear-gradient(110deg, #fff 40%, #edf4ff);
+}
+
+.tryout-overview h1 {
+  font-size: clamp(23px, 4vw, 32px);
+  line-height: 1.2;
+}
+
+.tryout-meta,
+.tryout-legend {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.tryout-button {
+  display: inline-flex;
+  min-height: 42px;
+  height: auto;
+  padding: 9px 13px;
+  border: 1px solid #cadaf3;
+  border-radius: 9px;
+  color: #244a9d;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  justify-content: center;
+  text-align: center;
+}
+
+.tryout-primary,
+.tryout-primary:hover {
+  background: #2357e8;
+  color: #fff;
+  border-color: #2357e8;
+}
+
+.tryout-primary:hover {
+  background: #1746bf;
+}
+
+.tryout-button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tryout-result {
+  flex-basis: 100%;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+
+.tryout-result p {
+  margin-block: 6px 14px;
+}
+
+.tryout-page .tryout-overview {
+  margin: 0;
+  background: linear-gradient(110deg, #fff 40%, #edf4ff);
+}
+
+.tryout-session .answerMap {
+  position: relative;
+  max-height: min(320px, 45vh);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: 3px;
+}
+
+.tryout-session .quizPaper .pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tryout-session .quizPaper .pager .primary {
+  margin-left: auto;
+}
+
+.tryout-confirm p {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 560px) {
+  .tryout-page {
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .tryout-card {
+    padding: 16px;
+  }
+}
+
+.tryout-session .question .pattern {
+  flex-wrap: wrap;
+}
+
+.tryout-session .question .pattern .tile {
+  max-width: min(100%, 90px);
+  height: auto;
+}
+
+.tryout-session .dataGrid,
+.tryout-session .question img {
+  max-width: 100%;
+}
+
+.to-figures,
+.to-matrix {
+  display: grid;
+  gap: 6px;
+  margin-block: 12px;
+}
+
+.to-figures {
+  grid-template-columns: repeat(auto-fit, minmax(55px, 82px));
+}
+
+.to-matrix {
+  grid-template-columns: repeat(3, minmax(0, 82px));
+}
+
+.to-figures svg,
+.to-matrix svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}

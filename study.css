@@ -1,0 +1,218 @@
+.library {
+  @apply grid grid-cols-[276px_minmax(0,1fr)] gap-[28px] items-start mt-[28px] mb-[55px] mx-0;
+}
+.toc,
+.chapter {
+  @apply bg-white;
+  border: 1px solid var(--line);
+  @apply rounded-[18px];
+}
+.toc {
+  @apply py-[23px] px-[14px] sticky top-[14px] max-h-[calc(100dvh_-_28px)] overflow-auto;
+}
+.toc h2,
+.toc h3,
+.toc .progress {
+  @apply my-0 mx-[10px];
+}
+.progress {
+  @apply text-[13px] text-(color:--muted) font-semibold;
+}
+.toc .progress {
+  @apply mt-[12px];
+}
+.progress progress {
+  @apply block;
+  appearance: none;
+  @apply w-full h-[7px];
+  border: 0;
+  @apply rounded-[8px] overflow-hidden mt-[10px] bg-[#e7eef9];
+}
+.progress progress::-webkit-progress-bar {
+  @apply bg-[#e7eef9];
+}
+.progress progress::-webkit-progress-value {
+  @apply bg-(color:--blue);
+}
+.toc h3 {
+  @apply text-[12px] tracking-[0.2px] text-(color:--muted) mt-[21px] mb-[7px];
+}
+.toc a {
+  @apply py-[11px] px-[10px] rounded-[9px] gap-[10px];
+}
+.toc span {
+  @apply text-[12px] text-(color:--muted);
+}
+.toc em {
+  @apply text-[#008467] ml-auto not-italic;
+}
+.toc a:hover,
+.toc a[aria-current] {
+  @apply bg-[#eaf1ff];
+}
+.toc a[aria-current],
+.toc a[aria-current] span {
+  @apply text-(color:--blue);
+}
+.reader select,
+.mobileProgress {
+  @apply hidden;
+}
+.landscape {
+  @apply rounded-[20px];
+  background: #e9f3ff url(/monas.svg) right bottom/auto 100% no-repeat;
+  @apply min-h-[180px] flex flex-col justify-center gap-[8px] py-[28px] px-[36px];
+}
+.landscape div {
+  @apply text-[13px] tracking-[1px] font-extrabold text-[#2659af];
+}
+.landscape h1 {
+  @apply text-[clamp(34px,3vw,48px)] tracking-[-1.6px] leading-[1.2] max-w-[64%];
+}
+.landscape p {
+  @apply text-[#455e84] text-[16px] font-medium;
+}
+.chapter {
+  @apply mt-[22px];
+  padding: 0 clamp(24px, 2.6vw, 44px) 28px;
+}
+.stagebar,
+.pager,
+.feedback:not(:empty) {
+  @apply flex items-center gap-[clamp(16px,2.2vw,42px)];
+}
+.stagebar {
+  border-bottom: 1px solid var(--line);
+  @apply mb-[30px] text-[16px] text-(color:--muted);
+}
+.stagebar a {
+  @apply py-[22px] px-0;
+  border-bottom: 3px solid transparent;
+  @apply mb-[-1px];
+}
+.stagebar a[aria-current] {
+  @apply text-(color:--blue);
+  border-color: currentColor;
+}
+.stagebar a:hover,
+.pager a:first-child:not(:last-child):hover {
+  @apply text-(color:--blue);
+}
+.pager,
+.feedback:not(:empty) {
+  @apply mt-[24px] justify-between;
+  border-top: 1px solid var(--line);
+  @apply pt-[22px] flex-wrap;
+}
+.pager a:last-child {
+  @apply ml-auto text-white bg-(color:--blue) py-[14px] px-[18px] rounded-[10px];
+}
+.answers {
+  @apply scroll-mt-[24px];
+}
+.foot {
+  @apply flex gap-[14px] flex-wrap my-[20px] mx-0 text-(color:--muted) text-[13px];
+}
+@media (max-width: 1240px) {
+  .library {
+    @apply grid-cols-[250px_minmax(0,1fr)] gap-[18px];
+  }
+  .toc a {
+    @apply text-[13px] gap-[7px];
+  }
+  .landscape {
+    background-size: 51% auto;
+    @apply min-h-[154px] p-[24px];
+  }
+  .stagebar {
+    @apply text-[14px] gap-[18px];
+  }
+}
+@media (max-width: 1020px) {
+  .library {
+    @apply block mt-[18px];
+  }
+  .toc {
+    @apply hidden;
+  }
+  .reader select,
+  .mobileProgress {
+    @apply block my-[14px] mx-0;
+  }
+  .mobileProgress {
+    @apply flex items-center gap-[14px];
+  }
+  .mobileProgress progress {
+    @apply m-0 flex-1 min-w-0;
+  }
+  .chapter {
+    @apply mt-[16px];
+  }
+}
+@media (max-width: 760px) {
+  .landscape {
+    background-size: auto 118px;
+    @apply min-h-[230px] justify-start p-[20px];
+    background-image:
+      linear-gradient(#e9f3ff, transparent 26%), url(/monas.svg);
+  }
+  .landscape h1 {
+    @apply text-[29px] max-w-[none];
+  }
+  .landscape p {
+    @apply text-[13px];
+  }
+  .landscape div {
+    @apply text-[11px];
+  }
+  .chapter {
+    @apply pt-0 pb-[18px] px-[16px];
+  }
+  .stagebar {
+    @apply gap-0 justify-between mb-[21px] text-[clamp(11px,3vw,14px)];
+  }
+  .stagebar a {
+    @apply flex-col gap-[6px] py-[14px] px-0;
+  }
+  .pager {
+    @apply text-[13px] gap-[6px];
+  }
+  .pager a {
+    @apply gap-[3px];
+  }
+  .pager a:last-child {
+    @apply py-[12px] px-[9px];
+  }
+}
+@media (max-width: 390px) {
+  .landscape {
+    @apply min-h-[250px];
+  }
+  .chapter {
+    @apply px-[11px];
+  }
+  .pager {
+    @apply text-[12px];
+  }
+}
+.feedback:not(:empty) {
+  @apply scroll-mt-[18px] bg-[#edf4ff];
+  border: 0;
+  @apply py-[12px] px-[16px] rounded-[12px] gap-[10px] mb-[16px];
+}
+.feedback strong {
+  @apply text-[16px];
+}
+.feedback button {
+  @apply h-[38px];
+}
+@media (min-width: 1021px) {
+  .chapter .eyeline {
+    @apply hidden;
+  }
+}
+@media (max-width: 1020px) {
+  .chapter {
+    @apply scroll-mt-[10px];
+  }
+}

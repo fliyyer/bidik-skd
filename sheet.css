@@ -1,0 +1,137 @@
+.sheet {
+  @apply text-[length:var(--reading-size,18px)] leading-[1.62] text-[#20314c] bg-white wrap-anywhere;
+}
+.sheet h2,
+.sheet h3,
+.sheet p {
+  @apply m-0 block;
+}
+.sheet h2 {
+  @apply text-[clamp(26px,2.4vw,36px)] tracking-[-1px] leading-[1.22] mt-[10px] mb-[12px] mx-0 text-[#112649];
+}
+.sheet h3 {
+  @apply text-[1.13em] tracking-[-0.4px] leading-[1.4];
+}
+.sheet p {
+  @apply text-[#435570];
+}
+.sheet > h3 {
+  @apply mt-[24px] mb-[18px] mx-0;
+}
+.eyeline,
+.credit {
+  @apply text-[14px] font-extrabold text-(color:--ink);
+}
+.steps {
+  @apply grid grid-cols-[repeat(2,minmax(0,1fr))] gap-[18px] mt-[26px] mb-[34px] mx-0;
+}
+.steps > div {
+  @apply flex gap-[16px] rounded-[16px] p-[23px];
+  background: color-mix(in srgb, var(--wash) 53%, white);
+}
+.steps > div:nth-child(2) {
+  --wash: #dceeff;
+  --ink: #1955af;
+}
+.steps > div:nth-child(3) {
+  --wash: #d4f6e9;
+  --ink: #006e5c;
+}
+.steps > div:nth-child(4) {
+  --wash: #ffedbd;
+  --ink: #945000;
+}
+.steps > div:nth-child(5) {
+  --wash: #eee4ff;
+  --ink: #6541ab;
+}
+.steps > div:last-child:nth-child(odd) {
+  grid-column: 1/-1;
+}
+.steps b,
+.option b {
+  @apply bg-(color:--ink) text-white flex-none grid place-items-center rounded-[12px] text-[23px] w-[44px] h-[44px] leading-[1];
+}
+.steps h3 {
+  @apply text-(color:--ink) mt-[3px] mb-[7px] mx-0;
+}
+.example {
+  border-top: 1px solid #dee6f0;
+  @apply pt-[24px];
+}
+.example h3 {
+  @apply mb-[10px];
+}
+.compare {
+  @apply grid grid-cols-[1fr_1fr] gap-[24px] my-[20px] mx-0;
+}
+.compare b {
+  @apply text-(color:--ink);
+}
+.compare div + div b {
+  @apply text-[#006b55];
+}
+.option {
+  border: 1px solid #d9e2ef;
+  @apply rounded-[14px] my-[12px] mx-0 overflow-hidden;
+}
+.option button {
+  @apply cursor-pointer;
+  font: inherit;
+  @apply leading-[1.5] flex items-center justify-start gap-[16px];
+  border: 0;
+  @apply w-full h-auto bg-white p-[17px] text-left text-inherit;
+}
+.option b {
+  @apply bg-[#eef3fb] text-[#305381] text-[17px] w-[36px] h-[36px];
+}
+.option button:enabled:hover,
+.option button:focus-visible {
+  @apply bg-[#edf4ff];
+  outline-offset: -3px;
+}
+.option button:disabled {
+  @apply cursor-default opacity-100;
+}
+.option p {
+  @apply text-[0.95em] pt-0 pb-[17px] px-[20px];
+}
+.correct,
+.correct button {
+  @apply bg-[#dceaff] text-[#123c96];
+  border-color: #2454df;
+}
+.incorrect,
+.incorrect button {
+  @apply bg-[#f1f6ff] text-[#304c78];
+  border-color: #89adee;
+}
+.credit {
+  @apply mt-[28px];
+}
+@media (max-width: 1120px) {
+  .steps > div {
+    @apply p-[17px] gap-[12px];
+  }
+  .sheet {
+    @apply text-[length:var(--reading-size,17px)];
+  }
+}
+@media (max-width: 760px) {
+  .steps,
+  .compare {
+    @apply grid-cols-[1fr] gap-[14px];
+  }
+  .steps b {
+    @apply w-[36px] h-[36px] text-[19px];
+  }
+  .eyeline {
+    @apply text-[12px];
+  }
+  .option button {
+    @apply p-[14px] gap-[10px] items-start;
+  }
+  .sheet {
+    @apply text-[length:var(--reading-size,16px)];
+  }
+}
