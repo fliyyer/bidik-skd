@@ -1,0 +1,324 @@
+.quickExamples {
+  @apply mb-8 px-5 rounded-2xl bg-(color:--base);
+}
+.quickExamples strong,
+.fastRule {
+  @apply block mt-1 font-extrabold text-(color:--accent) text-[1.1em];
+}
+.quickExamples summary {
+  color: var(--text);
+}
+.quickExamples details:last-child {
+  border: 0 !important;
+}
+.quickExamples details p {
+  @apply mt-3;
+}
+.fastRule {
+  @apply rounded-xl bg-(color:--tone) p-4 my-4;
+}
+.concept {
+  scroll-margin-top: 72px;
+}
+.foundation .concept details {
+  border: 0 !important;
+  padding-bottom: 0 !important;
+}
+.foundation .concept a {
+  @apply inline-flex mt-3;
+}
+#study .session {
+  @apply block max-w-none mt-6;
+}
+.quizLayout {
+  @apply grid items-start gap-5 grid-cols-[minmax(0,1fr)_minmax(265px,24%)];
+}
+.quizSidebar {
+  @apply grid gap-4 sticky top-4;
+  grid-column: 2;
+  grid-row: 1;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.quizPaper {
+  @apply min-w-0;
+}
+.quizSidebar .panel,
+.quizPaper .panel {
+  @apply m-0;
+}
+.quizSidebar .panel {
+  @apply p-5;
+}
+.quizSidebar .typeBox {
+  @apply grid gap-3;
+}
+.typeBox span:not(#clock),
+.quizSidebar .openMap {
+  @apply font-bold text-center p-3 rounded-full bg-(color:--soft) text-(color:--blue);
+}
+.quizSidebar .openMap {
+  @apply hidden;
+}
+.quizSidebar .answerMap {
+  @apply grid grid-cols-5 gap-2 mt-4;
+}
+#study .answerMap button {
+  @apply relative h-[41px] p-0 rounded-lg text-sm;
+}
+.answerMap sup {
+  @apply absolute right-1 top-1 text-[10px] leading-none;
+}
+.answerMap svg {
+  @apply absolute top-1 left-1 size-3 fill-current text-inherit;
+}
+#study .answerMap .good,
+#study .quizPaper .option.correct button,
+.explanation .verdict .right {
+  @apply bg-[#2454df] text-white;
+}
+#study .answerMap .bad,
+#study .quizPaper .option.incorrect button,
+.explanation .verdict .wrong {
+  @apply bg-[#e2edff] text-[#173b86];
+  box-shadow: inset 0 0 0 1px #89adee;
+}
+.night #study .answerMap .bad,
+.night #study .quizPaper .option.incorrect button,
+.night .explanation .verdict .wrong {
+  @apply bg-[#233d66] text-[#e2edff];
+  box-shadow: inset 0 0 0 1px #6488c5;
+}
+.answerMap .statusMark {
+  @apply absolute bottom-1 left-1 text-[11px] leading-none font-bold;
+}
+#study .answerMap .filled {
+  @apply bg-[#305ad4] text-white;
+}
+.answerMap [aria-current] {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.quizTop,
+.quizTools {
+  @apply flex flex-wrap gap-2 items-center;
+}
+.quizTop {
+  @apply justify-between gap-3;
+}
+#study .quizTools button {
+  @apply h-[36px] px-2 rounded-lg;
+}
+#study .quizTools button:not(.explainToggle):not([aria-pressed]) {
+  @apply text-white bg-[#2657da];
+}
+#study .quizTools [aria-pressed="true"] {
+  @apply text-white bg-[#173b86];
+}
+#study .quizTools .explainToggle {
+  @apply bg-[#2454df] text-white text-[13px] px-3;
+}
+#study .quizPaper .question {
+  @apply block bg-transparent;
+}
+.quizPaper .question h3 {
+  @apply text-[1em] font-medium leading-[1.75] tracking-normal;
+}
+#study .quizPaper .answers {
+  @apply grid grid-cols-1 gap-3 mt-6;
+}
+#study .quizPaper .option {
+  @apply m-0 border-0;
+}
+#study .quizPaper .option button {
+  @apply rounded-2xl w-full h-full min-h-[58px] flex-row gap-3 font-semibold text-[0.94em] px-5 py-4 bg-(color:--base) text-(color:--text);
+}
+#study .quizPaper .option button b {
+  @apply text-inherit bg-transparent shrink-0 w-6 h-auto;
+}
+#study .quizPaper .option button > span {
+  @apply min-w-0;
+}
+#study .quizPaper .option button > svg {
+  @apply ml-auto shrink-0;
+}
+#study .quizPaper .option button:enabled:hover {
+  @apply bg-(color:--soft);
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+#study .quizPaper .option.chosen button {
+  @apply bg-[#305ad4] text-white;
+}
+#study .quizPaper .option button .tile {
+  @apply w-[108px] max-w-full;
+}
+.quizPaper .panel.explanation {
+  @apply mt-5 leading-relaxed text-[16px];
+}
+.explanation .verdict {
+  @apply flex-wrap items-center;
+}
+.explanation .verdict strong {
+  @apply inline-block text-[13px] text-white px-2 rounded-md;
+}
+.explanation h4 {
+  @apply text-(color:--blue) mb-2;
+}
+.explanation p {
+  @apply text-(color:--text) my-2;
+}
+.explanation .action {
+  @apply mt-4;
+}
+@media (max-width: 900px) {
+  .quizLayout {
+    @apply grid-cols-1 gap-4;
+  }
+  .quizSidebar {
+    @apply static max-h-none overflow-visible grid-cols-1 gap-3;
+    grid-column: 1;
+  }
+  .quizSidebar .quizMap {
+    grid-row: 1;
+  }
+  .quizSidebar .panel {
+    @apply p-4;
+  }
+  .quizSidebar .openMap {
+    @apply flex w-full mt-3;
+  }
+  .quizSidebar .answerMap:not(.expanded) {
+    @apply hidden;
+  }
+  .quizSidebar .typeBox {
+    @apply gap-2;
+  }
+  .quizPaper .panel {
+    @apply p-4;
+  }
+  #study .quizPaper .option button {
+    @apply px-3 py-4 gap-2;
+  }
+}
+.foundation .trainTopic {
+  @apply justify-center mt-2 mb-7 py-4 px-3 rounded-xl text-white bg-[#2454df];
+}
+#study .quizPaper .option button:disabled {
+  @apply transition-none;
+}
+.fraction {
+  @apply grid w-fit text-center my-5 mx-auto text-[1.2em] font-bold;
+}
+.fraction span:first-child {
+  border-bottom: 2px solid currentColor;
+  @apply px-3;
+}
+.studyChoices {
+  @apply grid list-none gap-2 my-4 p-0;
+}
+.studyChoices li {
+  @apply flex gap-3 items-center rounded-xl p-3 text-[0.93em] bg-(color:--base);
+}
+.studyChoices b {
+  @apply text-(color:--blue) shrink-0;
+}
+.figuralChoices {
+  @apply grid-cols-[repeat(auto-fit,minmax(min(120px,100%),1fr))];
+}
+.figuralChoices li {
+  @apply flex-col;
+}
+.figuralChoices .tile {
+  @apply w-full max-w-[112px];
+}
+.foundation .pattern:not(.gridDots) .tile {
+  width: min(97px, 25cqi);
+}
+.foundation .gridDots .tile {
+  width: min(96px, 24cqi);
+}
+.foundation .pattern.gridDots {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(310px, 100%);
+}
+@container (max-width:400px) {
+  .figuralChoices {
+    @apply grid-cols-2;
+  }
+  .foundation .pattern > span + span {
+    padding: 0;
+    border: 0;
+  }
+}
+
+.tkpGuide {
+  @apply text-[16px] leading-relaxed;
+}
+.tkpGuide select {
+  @apply w-auto max-w-full m-0;
+}
+#study .tkpChoice {
+  @apply h-auto min-w-0 flex flex-col items-start justify-start gap-3 p-5 text-left leading-relaxed rounded-2xl bg-(color:--base) text-(color:--text) font-medium;
+}
+#study .tkpChoice b {
+  @apply text-(color:--blue);
+}
+#study .tkpChoice:disabled {
+  @apply opacity-100;
+}
+#study .tkpChoice:is(:enabled:hover,[aria-pressed="true"]) {
+  @apply bg-(color:--soft) border-(color:--blue);
+}
+.tkpReason {
+  @apply pt-3 text-(color:--muted);
+  border-top: 1px solid var(--line);
+}
+.tkpNote {
+  @apply flex items-start gap-3 bg-(color:--soft) mt-4 p-4 rounded-xl;
+}
+
+@media (max-width: 820px) {
+  .subbar[data-course="tkp"] #theme {
+    @apply static w-[36px];
+  }
+  .subbar[data-course="tkp"] .links {
+    @apply min-w-0 grid-cols-4;
+  }
+  .subbar[data-course="tkp"] .links a {
+    @apply flex-col text-center whitespace-normal min-w-0 leading-tight gap-1;
+  }
+}
+
+.quizSidebar .answerMap.caseMap {
+  @apply relative grid-cols-1 max-h-[42dvh] overflow-y-auto p-1;
+}
+#study .answerMap.caseMap button {
+  @apply px-3 py-2 h-auto min-h-[42px] text-left justify-between gap-2;
+}
+.answerMap.caseMap small {
+  @apply shrink-0 text-inherit;
+}
+.answerMap.caseMap svg {
+  @apply static shrink-0;
+}
+
+.quiz-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+.quiz-material {
+  color: #204ea8;
+  background: #ebf2ff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
+.night .quiz-material {
+  background: #203964;
+  color: #dceaff;
+}

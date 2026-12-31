@@ -1,13 +1,14 @@
 {
   "name": "bidikskd",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "scripts": {
-    "test": "node --test",
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
     "dev": "vite",
-    "build": "vite build",
-    "check": "node scripts/check.js && node scripts/academy-check.js && node scripts/inspect.js && node scripts/tiu-check.js && node scripts/pattern-check.js && node scripts/tkp-check.js",
-    "images": "tsx --tsconfig tsconfig.json scripts/generate.js",
-    "preview": "vite preview"
+    "build": "npm run typecheck && vite build",
+    "check": "tsx scripts/check.ts && tsx scripts/academy-check.ts && tsx scripts/inspect.ts && tsx scripts/tiu-check.ts && tsx scripts/pattern-check.ts && tsx scripts/tkp-check.ts && tsx scripts/catalog-check.ts && tsx scripts/tryout-check.ts",
+    "images": "tsx --tsconfig tsconfig.json scripts/generate.ts",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -20,16 +21,21 @@
     "lucide-react": "^1.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
     "vite": "^7.3.8"
   },
   "devDependencies": {
     "@tailwindcss/node": "^4.3.5",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^5.2.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.18"
+    "tsx": "^4.23.18",
+    "typescript": "5.9"
   },
   "type": "module"
 }

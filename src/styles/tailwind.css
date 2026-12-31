@@ -1,0 +1,10 @@
+@layer theme, utilities, components;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./style.css" layer(components);
+@import "./sheet.css" layer(components);
+@import "./study.css" layer(components);
+@import "./academy.css" layer(components);
+@import "./cheatsheet.css" layer(components);
+@import "./fundamentals.css" layer(components);
+@source "../**/*.tsx";

@@ -7,11 +7,11 @@ service cloud.firestore {
       }
       function validAttempt() {
         let data = request.resource.data;
-        return attemptId.matches('to[12]-[0-9]+')
+        return ((data.packageNumber == 1 && data.name == 'Paket TryOut 1' && attemptId.matches('to1-[0-9]+'))
+          || (data.packageNumber == 2 && data.name == 'Paket TryOut 2' && attemptId.matches('to2-[0-9]+'))
+          || (data.packageNumber == 3 && data.name == 'Paket TryOut 3' && attemptId.matches('to3-[0-9]+')))
           && data.keys().hasAll(['name', 'packageNumber', 'completedAt', 'startedAt', 'answers', 'scores', 'type'])
           && data.keys().hasOnly(['name', 'packageNumber', 'completedAt', 'startedAt', 'answers', 'scores', 'type'])
-          && data.packageNumber in [1, 2]
-          && data.name in ['Paket TryOut 1', 'Paket TryOut 2']
           && data.startedAt is int && data.completedAt is int
           && data.completedAt >= data.startedAt
           && data.answers is map && data.answers.size() <= 110
