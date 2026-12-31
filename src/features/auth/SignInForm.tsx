@@ -16,6 +16,7 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { auth as firebaseAuth } from "../../lib/firebase";
+import { InlineSpinner } from "../../components/LoadingState";
 
 const errors: Record<string, string> = {
   "auth/invalid-credential": "Email atau kata sandi salah.",
@@ -150,12 +151,16 @@ export function SignInForm({
                     )
                   }
                 >
-                  <img
-                    src="/google-sign-in.png"
-                    width="18"
-                    height="18"
-                    alt=""
-                  />
+                  {busy === "google" ? (
+                    <InlineSpinner />
+                  ) : (
+                    <img
+                      src="/google-sign-in.png"
+                      width="18"
+                      height="18"
+                      alt=""
+                    />
+                  )}
                   {busy === "google"
                     ? "Membuka Google…"
                     : "Lanjutkan dengan Google"}
@@ -229,6 +234,7 @@ export function SignInForm({
                 </p>
               )}
               <button className="auth-submit" disabled={!!busy}>
+                {busy === "email" && <InlineSpinner />}
                 {busy === "email"
                   ? "Mohon tunggu…"
                   : reset
@@ -236,7 +242,7 @@ export function SignInForm({
                     : register
                       ? "Daftar"
                       : "Masuk"}
-                <ArrowRight aria-hidden="true" />
+                {busy !== "email" && <ArrowRight aria-hidden="true" />}
               </button>
             </form>
             <div className="auth-footer">

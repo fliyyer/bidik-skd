@@ -896,3 +896,163 @@
   color: var(--blue);
   width: fit-content;
 }
+
+@keyframes loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(65%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.loading-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+}
+
+.loading-panel {
+  display: grid;
+  place-items: center;
+  padding-block: 12px;
+}
+
+.loading-card {
+  width: min(100%, 380px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 32px 26px;
+  background: #ffffff;
+  border: 1px solid #dce6f5;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px rgba(16, 41, 87, 0.06);
+}
+
+.loading-panel .loading-card {
+  width: 100%;
+  min-height: 220px;
+  align-content: center;
+  border-radius: 18px;
+  box-shadow: 0 3px 10px rgba(38, 62, 99, 0.04);
+}
+
+.loading-emblem {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+
+.loading-emblem-brand {
+  width: 68px;
+  height: 68px;
+}
+
+.loading-emblem-brand img {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.loading-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 3px solid #e4ecfb;
+  border-top-color: var(--blue);
+  border-right-color: #6b93f5;
+  animation: loading-spin 0.9s linear infinite;
+}
+
+.loading-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #e9f1ff;
+  border: 2px solid var(--blue);
+}
+
+.loading-brand {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #102957;
+}
+
+.loading-brand b {
+  color: var(--blue);
+}
+
+.loading-title {
+  font-size: 16px;
+  font-weight: 750;
+  color: #102957;
+  letter-spacing: -0.25px;
+}
+
+.loading-description {
+  max-width: 30ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.loading-bar {
+  width: min(180px, 100%);
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #e6eefc;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  display: block;
+  width: 45%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+  animation: loading-sweep 1.4s ease-in-out infinite;
+}
+
+.inline-spinner {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: loading-spin 0.75s linear infinite;
+}
+
+.loading-spin-icon {
+  animation: loading-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-ring,
+  .inline-spinner,
+  .loading-spin-icon {
+    animation-duration: 2.4s;
+  }
+  .loading-bar-fill {
+    width: 60%;
+    transform: translateX(30%);
+    animation: none;
+  }
+}

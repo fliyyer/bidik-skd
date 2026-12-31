@@ -22,6 +22,7 @@ import {
   type Board,
 } from "../features/leaderboard/store";
 import { Pagination } from "../components/Pagination";
+import { InlineSpinner, LoadingState } from "../components/LoadingState";
 import "../styles/leaderboard.css";
 
 const pageSize = 10;
@@ -120,7 +121,12 @@ export function LeaderboardPage({
           </button>
         </div>
       )}
-      {busy && !data && <p role="status">Memuat peringkat…</p>}
+      {busy && !data && (
+        <LoadingState
+          title="Memuat peringkat…"
+          description="Menghitung posisi dan skor terbaik peserta."
+        />
+      )}
       {data && (
         <>
           <section className="board-summary">
@@ -155,6 +161,7 @@ export function LeaderboardPage({
                   disabled={busy}
                   onClick={changeParticipation}
                 >
+                  {busy && <InlineSpinner />}
                   {data.mine ? "Keluar dari peringkat" : "Ikut peringkat"}
                 </button>
               ) : (
@@ -180,7 +187,7 @@ export function LeaderboardPage({
                 disabled={busy}
                 onClick={() => setRefresh((n) => n + 1)}
               >
-                <RefreshCw />
+                <RefreshCw className={busy ? "loading-spin-icon" : undefined} />
               </button>
             </div>
             {data.players.length === 0 ? (

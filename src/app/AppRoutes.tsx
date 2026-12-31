@@ -13,6 +13,7 @@ import { patterns } from "../features/tiu/patterns";
 import { topics as tiuTopics } from "../features/tiu/tiu";
 import { LoginPage } from "../pages/LoginPage";
 import { AppLayout } from "./AppLayout";
+import { LoadingState } from "../components/LoadingState";
 const studyCodes = ["twk", "tiu", "tkp"] as const;
 function LegacyPattern() {
   const { ref } = useParams();
@@ -49,9 +50,11 @@ export function AppRoutes() {
   }, []);
   if (user === undefined)
     return (
-      <p className="wrap" role="status">
-        Memeriksa sesi masuk…
-      </p>
+      <LoadingState
+        variant="fullscreen"
+        title="Memeriksa sesi masuk…"
+        description="Menyiapkan akun dan progres belajarmu."
+      />
     );
   // Old bookmarks can also be opened while the app is already running.
   if (

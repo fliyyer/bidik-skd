@@ -21,6 +21,7 @@ import { HomePage } from "../pages/HomePage";
 import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { GuideDialog } from "../components/GuideDialog";
+import { LoadingState } from "../components/LoadingState";
 import { HistoryPage } from "../pages/HistoryPage";
 import { LeaderboardPage } from "../pages/LeaderboardPage";
 import { TryOutPage } from "../pages/TryOutPage";
@@ -190,7 +191,10 @@ export function AppLayout({
           )}
         </section>
         {uid && (history || (tryout && reviewId)) && !currentHistory && (
-          <p role="status">Memuat riwayat…</p>
+          <LoadingState
+            title="Memuat riwayat…"
+            description="Mengambil catatan hasil tryout dan pembahasan."
+          />
         )}
         {history && uid && currentHistory && (
           <HistoryPage
