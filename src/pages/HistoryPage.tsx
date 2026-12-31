@@ -4,7 +4,13 @@ import {
   dateLabel,
 } from "../features/history/HistoryOverview";
 import { Pagination } from "../components/Pagination";
-import { ArrowRight, History, ChevronRight, CalendarDays } from "lucide-react";
+import {
+  ArrowRight,
+  History,
+  ChevronRight,
+  CalendarDays,
+  Trophy,
+} from "lucide-react";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import type { Attempt } from "../types/domain";
@@ -88,6 +94,15 @@ export function HistoryPage({
                     ))}
                   </select>
                 </label>
+                <Link
+                  className="board-link"
+                  to={
+                    "/tryout/" + (selected.packageNumber ?? 1) + "/leaderboard"
+                  }
+                >
+                  <Trophy />
+                  Leaderboard
+                </Link>
                 {selected.answers && (
                   <Link
                     className="home-cta"

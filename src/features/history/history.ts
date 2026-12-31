@@ -9,6 +9,8 @@ import {
   setDoc,
 } from "firebase/firestore";
 import { db } from "../../lib/firebase";
+import { publishBest } from "../leaderboard/store";
+import { result } from "../leaderboard/ranking";
 import { grade } from "../tryout/to1";
 
 function attempts(uid: string) {
@@ -44,6 +46,11 @@ export async function archiveTryOut(
     type: "0",
   };
   await setDoc(doc(attempts(uid), id), entry);
+  // Leaderboard sync is optional. The board also reconciles saved results on open.
+  if (db)
+    void publishBest(db, pack.number, uid, result(id, entry.scores)).catch(
+      () => {},
+    );
 }
 
 export async function withSyncTimeout<T>(work: Promise<T>) {

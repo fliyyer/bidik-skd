@@ -71,6 +71,8 @@ Daftarkan aplikasi Web di Firebase, aktifkan Authentication Email/Password dan G
 
 `firestore.rules` berisi aturan untuk `bidikskdUsers/{uid}/attempts/{attemptId}`. Terapkan aturan ini ke database yang digunakan BidikSKD. Jika database juga dipakai aplikasi lain, gabungkan aturan koleksi BidikSKD dengan aturan lama.
 
+Setelah aturan dinamis diterapkan, paket baru cukup ditambahkan ke katalog aplikasi dengan nomor bulat positif yang unik dan kunci sesi tersendiri. Nama hasil harus berbentuk `Paket TryOut N` dengan ID `toN-<waktu selesai sesi>` berupa angka setelah tanda hubung. Firestore memeriksa konsistensi nomor, nama, dan ID tanpa membaca katalog aplikasi. Tinjau aturan kembali jika format dokumen, batas 110 jawaban, atau rentang nilai berubah.
+
 TO dan riwayat memerlukan akun. Hasil selesai disimpan di Firestore, sedangkan jawaban selama sesi aktif disimpan di browser per akun. Materi dan latihan TWK, TIU, dan TKP bisa dicoba sebagai tamu dengan progres sementara selama halaman terbuka. Setelah masuk, progres belajar tersimpan di browser per akun dan per materi ujian. Progres belajar belum tersinkron antarperangkat. Data lama yang belum terikat ke akun tetap ada di penyimpanan browser asal.
 
 ## Pengujian

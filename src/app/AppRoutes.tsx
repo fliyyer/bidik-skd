@@ -72,6 +72,10 @@ export function AppRoutes() {
         element={<AppLayout code="riwayat" user={user} />}
       />
       <Route
+        path="/tryout/:number/leaderboard"
+        element={<AppLayout code="leaderboard" user={user} />}
+      />
+      <Route
         path="/tryout/:number/:reviewId?"
         element={<AppLayout code="tryout" user={user} />}
       />

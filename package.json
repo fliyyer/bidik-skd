@@ -8,7 +8,8 @@
     "check": "tsx scripts/check.ts && tsx scripts/academy-check.ts && tsx scripts/inspect.ts && tsx scripts/tiu-check.ts && tsx scripts/pattern-check.ts && tsx scripts/tkp-check.ts && tsx scripts/catalog-check.ts && tsx scripts/tryout-check.ts",
     "images": "tsx --tsconfig tsconfig.json scripts/generate.ts",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:leaderboard": "tsx scripts/leaderboard-emulator.ts && tsx scripts/leaderboard-check.ts"
   },
   "keywords": [],
   "author": "",

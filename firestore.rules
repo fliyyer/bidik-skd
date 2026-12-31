@@ -7,9 +7,10 @@ service cloud.firestore {
       }
       function validAttempt() {
         let data = request.resource.data;
-        return ((data.packageNumber == 1 && data.name == 'Paket TryOut 1' && attemptId.matches('to1-[0-9]+'))
-          || (data.packageNumber == 2 && data.name == 'Paket TryOut 2' && attemptId.matches('to2-[0-9]+'))
-          || (data.packageNumber == 3 && data.name == 'Paket TryOut 3' && attemptId.matches('to3-[0-9]+')))
+        return data.packageNumber is int && data.packageNumber > 0
+          && data.packageNumber <= 9007199254740991
+          && data.name == 'Paket TryOut ' + string(data.packageNumber)
+          && attemptId.matches('to' + string(data.packageNumber) + '-[0-9]+')
           && data.keys().hasAll(['name', 'packageNumber', 'completedAt', 'startedAt', 'answers', 'scores', 'type'])
           && data.keys().hasOnly(['name', 'packageNumber', 'completedAt', 'startedAt', 'answers', 'scores', 'type'])
           && data.startedAt is int && data.completedAt is int
@@ -24,6 +25,32 @@ service cloud.firestore {
       allow read: if owner();
       allow create: if owner() && validAttempt();
       allow update: if owner() && request.resource.data == resource.data;
+    }
+
+    match /bidikskdLeaderboards/{pack}/entries/{player} {
+      function isPlayer() {
+        return request.auth != null
+          && player == hashing.sha256((pack + ':' + request.auth.uid).toUtf8()).toHexString();
+      }
+      function matchesAttempt() {
+        let entry = request.resource.data;
+        let attempt = get(/databases/$(database)/documents/bidikskdUsers/$(request.auth.uid)/attempts/$(entry.attemptId)).data;
+        return string(attempt.packageNumber) == pack
+          && entry.scores == attempt.scores
+          && entry.total == attempt.scores[0] + attempt.scores[1] + attempt.scores[2];
+      }
+      function validEntry() {
+        let data = request.resource.data;
+        return pack.matches('[1-9][0-9]*')
+          && data.keys().hasOnly(['attemptId', 'scores', 'total'])
+          && data.attemptId is string
+          && data.attemptId.matches('to' + pack + '-[0-9]+')
+          && matchesAttempt();
+      }
+      allow read: if request.auth != null;
+      allow create: if isPlayer() && validEntry();
+      allow update: if isPlayer() && validEntry() && request.resource.data.total > resource.data.total;
+      allow delete: if isPlayer();
     }
   }
 }

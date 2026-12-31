@@ -22,10 +22,11 @@ import { Navbar } from "../components/layout/Navbar";
 import { Footer } from "../components/layout/Footer";
 import { GuideDialog } from "../components/GuideDialog";
 import { HistoryPage } from "../pages/HistoryPage";
+import { LeaderboardPage } from "../pages/LeaderboardPage";
 import { TryOutPage } from "../pages/TryOutPage";
 import type { Course } from "../types/domain";
 type StudyCode = Course["code"];
-type PageCode = StudyCode | "beranda" | "riwayat" | "tryout";
+type PageCode = StudyCode | "beranda" | "riwayat" | "tryout" | "leaderboard";
 export function AppLayout({
   code,
   user,
@@ -38,7 +39,9 @@ export function AppLayout({
   const params = useParams();
   const path = params["*"]?.split("/") ?? [];
   const study = code === "twk" || code === "tiu" || code === "tkp";
-  const pack = code === "tryout" ? getPackage(params.number) : undefined;
+  const leaderboard = code === "leaderboard";
+  const pack =
+    code === "tryout" || leaderboard ? getPackage(params.number) : undefined;
   const [activeCourse, setActiveCourse] = useState<StudyCode>();
   const previous = useRef("");
   useLayoutEffect(() => {
@@ -52,7 +55,9 @@ export function AppLayout({
           ? "Riwayat"
           : code === "tryout"
             ? "Paket TryOut " + params.number
-            : "Persiapan SKD CPNS");
+            : code === "leaderboard"
+              ? "Leaderboard Paket " + params.number
+              : "Persiapan SKD CPNS");
     if (study) {
       activate(code);
       if (db.exam && Date.now() >= db.exam.end) {
@@ -129,13 +134,21 @@ export function AppLayout({
     }
   }
 
-  if (tryout && !pack?.questions) return <Navigate to="/" replace />;
-  if ((tryout || history) && !user)
+  if ((tryout || leaderboard) && !pack?.questions)
+    return <Navigate to="/" replace />;
+  if ((tryout || history || leaderboard) && !user)
     return <Navigate to="/masuk" state={{ from: location.pathname }} replace />;
   return (
     <>
       <Navbar {...{ code, user, logout }} />
       <main className="wrap">
+        {leaderboard && pack && uid && (
+          <LeaderboardPage
+            key={uid + ":" + pack.number}
+            pack={pack}
+            uid={uid}
+          />
+        )}
         {accountError && <p role="alert">{accountError}</p>}
         {code === "beranda" && <HomePage uid={uid} guide={guide} />}
         <section hidden={!study && !(tryout && uid)} id="study">

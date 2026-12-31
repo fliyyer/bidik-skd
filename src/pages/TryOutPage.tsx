@@ -7,7 +7,7 @@ import {
   readPackageSession,
 } from "../features/tryout/packages";
 import { archiveTryOut, withSyncTimeout } from "../features/history/history";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, Trophy } from "lucide-react";
 import { QuizLayout } from "../components/Quiz";
 import "../styles/tryout-layout.css";
 
@@ -153,6 +153,15 @@ export function TryOutPage({
             menit
           </p>
         </div>
+        {(!session || finished) && (
+          <Link
+            className="board-link"
+            to={"/tryout/" + pack.number + "/leaderboard"}
+          >
+            <Trophy />
+            Leaderboard
+          </Link>
+        )}
         {!session && (
           <button className={primary} onClick={start} disabled={starting}>
             Mulai tryout <ArrowRight />

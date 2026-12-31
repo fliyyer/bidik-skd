@@ -30,4 +30,4 @@ Cuplikan video publik digunakan untuk mempelajari bentuk pertanyaan dan pembahas
 
 Di `src/features/tryout/data/to3-*.ts`, setiap baris memuat indeks topik, soal, pembahasan dan lima pilihan. Pilihan pertama adalah kunci TWK/TIU. Pada TKP, urutannya bernilai 5 sampai 1. `to3.ts` menentukan posisi A–E yang tetap per nomor. Setelah paket digunakan, perubahan urutan atau algoritme perlu memperhitungkan riwayat karena pilihan tersimpan sebagai indeks.
 
-Jalankan `npm test` dan `npm run check` dengan Vite di port 5173. Uji antarmuka menjalankan simulasi autentikasi dan pengarsipan. Saat merilis Paket 3, sertakan pembaruan aturan koleksi hasil di `firestore.rules` agar hasil `to3-…` dapat disimpan.
+Jalankan `npm test` dan `npm run check` dengan Vite di port 5173. Uji antarmuka menjalankan simulasi autentikasi dan pengarsipan. Aturan Firestore memvalidasi nomor paket secara dinamis. Penambahan paket dengan format hasil dan batas skor yang sama tidak memerlukan penerbitan ulang aturan.

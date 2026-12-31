@@ -6,6 +6,7 @@ import {
   ListChecks,
   LockKeyhole,
   Search,
+  Trophy,
 } from "lucide-react";
 import { packages, readPackageSession } from "./packages";
 import { Pagination } from "../../components/Pagination";
@@ -70,14 +71,24 @@ function PackageCard({ item }: { item: Item }) {
                 />
               </div>
             )}
-            <Link
-              className="home-cta"
-              aria-label={action + " Paket TryOut " + pack.number}
-              to={"/tryout/" + pack.number}
-            >
-              {action === "Buka" ? "Buka paket" : action}
-              <ArrowRight />
-            </Link>
+            <div className="package-actions">
+              <Link
+                className="home-cta"
+                aria-label={action + " Paket TryOut " + pack.number}
+                to={"/tryout/" + pack.number}
+              >
+                {action === "Buka" ? "Buka paket" : action}
+                <ArrowRight />
+              </Link>
+              <Link
+                className="board-link"
+                to={"/tryout/" + pack.number + "/leaderboard"}
+                aria-label={"Leaderboard Paket TryOut " + pack.number}
+              >
+                <Trophy />
+                Leaderboard
+              </Link>
+            </div>
           </>
         ) : (
           <>
