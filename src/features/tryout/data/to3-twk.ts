@@ -1,4 +1,4 @@
-import type { Row } from "./to3";
+import type { Row } from "./bankRows";
 export const twk: Row[] = [
   [
     0,

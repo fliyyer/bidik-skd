@@ -1,4 +1,5 @@
 import { examMaterial } from "./material";
+import { fourthBank } from "./data/to4";
 import { thirdBank } from "./data/to3";
 import type { TryOutSession } from "../../types/domain";
 import { duration, examQuestions, sessionKey } from "./to1";
@@ -35,6 +36,13 @@ export const packages: (ReadyPackage | UpcomingPackage)[] = [
     level: "HOTS",
     questions: thirdBank,
     sessionKey: "bidikskd-tryout-3",
+    duration,
+  },
+  {
+    number: 4,
+    level: "HOTS",
+    questions: fourthBank,
+    sessionKey: "bidikskd-tryout-4",
     duration,
   },
 ];

@@ -1,4 +1,4 @@
-import type { Row } from "./to3";
+import type { Row } from "./bankRows";
 import { figures } from "./to3-figures";
 export const tiu: Row[] = [
   [

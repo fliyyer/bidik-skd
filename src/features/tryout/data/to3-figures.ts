@@ -1,4 +1,4 @@
-import type { Row } from "./to3";
+import type { Row } from "./bankRows";
 import { blank, panel, dots } from "./to1-tiu";
 
 // Positions around the dial start at twelve o'clock, clockwise.
