@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { getPackage, packages } from "./packages";
 import { grade } from "./to1";
 import { fourthBank } from "./data/to4";
+import { fifthBank } from "./data/to5";
+import { sixthBank } from "./data/to6";
 import { thirdBank } from "./data/to3";
 import { bank as twk } from "../twk/bank";
 import { bank as tiu } from "../tiu/tiu";
@@ -12,6 +14,8 @@ import { materialLabel } from "./material";
 for (const [number, bank] of [
   [3, thirdBank],
   [4, fourthBank],
+  [5, fifthBank],
+  [6, sixthBank],
 ] as const) {
   test(`Paket ${number} memiliki sesi sendiri, 110 soal baru dan materi di semua paket`, () => {
     const pack = getPackage(number);

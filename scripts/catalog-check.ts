@@ -34,7 +34,7 @@ try {
       response,
       body:
         (await response.text()) +
-        "\npackages.push({number:5});for(let number=6;number<=15;number++) packages.push({...packages[0],number,sessionKey:'sample-'+number});",
+        "\npackages.push({number:7});for(let number=8;number<=15;number++) packages.push({...packages[0],number,sessionKey:'sample-'+number});",
     });
   });
   async function checkWidth() {

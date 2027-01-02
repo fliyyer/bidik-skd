@@ -4,12 +4,16 @@ import { mockAuth, signInForCheck, testUid } from "./auth-fixture";
 import { thirdBank } from "../src/features/tryout/data/to3";
 
 import { fourthBank } from "../src/features/tryout/data/to4";
+import { fifthBank } from "../src/features/tryout/data/to5";
+import { sixthBank } from "../src/features/tryout/data/to6";
 
 const browser = await chromium.launch();
 try {
   for (const [number, bank] of [
     [3, thirdBank],
     [4, fourthBank],
+    [5, fifthBank],
+    [6, sixthBank],
   ] as const) {
     const page = await browser.newPage({
       viewport: { width: 1366, height: 900 },
